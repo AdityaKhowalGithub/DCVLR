@@ -1,0 +1,54 @@
+# Molmo-7B-D baseline QLoRA training config for DCVLR competition
+# This uses a working model and the multimodal-open-r1-8k-verified dataset
+
+model:
+  model_name: "oumi-ai/Molmo-7B-D-0924"
+  torch_dtype_str: "float32"  # Required for Molmo
+  model_max_length: 8192
+  trust_remote_code: true
+  model_kwargs:
+    max_position_embeddings: 8192
+
+data:
+  train:
+    collator_name: "vision_language_sft"
+    use_torchdata: true
+    datasets:
+      - dataset_name: "hf_vision"
+        split: "train"
+        shuffle: true
+        seed: 42
+        trust_remote_code: true
+        transform_num_workers: "auto"
+        dataset_kwargs:
+          hf_dataset_path: "lmms-lab/multimodal-open-r1-8k-verified"
+          image_column: "image"
+          question_column: "problem"
+          answer_column: "solution"
+          return_tensors: true
+
+training:
+  output_dir: "output/molmo_baseline_openr1_qlora"
+  trainer_type: "TRL_SFT"
+  enable_gradient_checkpointing: false  # Molmo doesn't support gradient checkpointing
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  learning_rate: 1.0e-4
+  num_train_epochs: 1
+  logging_steps: 50
+  save_steps: 0
+  include_performance_metrics: true
+  mixed_precision_dtype: "NONE"
+  log_model_summary: true
+  dataloader_main_process_only: false
+
+peft:
+  # PEFTParams for QLoRA
+  q_lora: true
+  q_lora_bits: 4
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_compute_dtype: "bfloat16"
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_task_type: "CAUSAL_LM"
