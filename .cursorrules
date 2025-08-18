@@ -1,0 +1,55 @@
+# DCVLR Cursor Rules
+
+## Project Context
+This is a DCVLR (Data Curation for Vision-Language Reasoning) competition repository for NeurIPS 2025.
+
+## Key Frameworks & Tools
+- **Oumi**: Training framework for vision-language models with YAML configs
+- **VLMEvalKit**: Evaluation framework for vision-language models
+- **QLoRA**: Parameter-efficient fine-tuning with 4-bit quantization
+- **Datasets**: multimodal-open-r1-8k-verified, LLaVA-CoT-100k
+
+## Repository Structure
+- `experiments/configs/`: Training YAML configurations
+- `experiments/logs/`: Training and evaluation logs
+- `experiments/checkpoints/`: Model adapters (PEFT only)
+- `DCVLR/configs/`: Baseline configurations
+- `DCVLR/starterKit/`: Official starter kit
+
+## Configuration Guidelines
+- Use bf16/fp16 mixed precision
+- QLoRA with r=16, 4-bit quantization
+- batch_size=1 with gradient accumulation
+- Prefer PEFT adapters over full model merges
+- Target <$150 budget for single-GPU training
+
+## Key Config Fields
+- `model.model_name`: HuggingFace model path
+- `data.train.datasets[].dataset_name`: "hf_vision" for HF datasets
+- `peft.q_lora`: true for QLoRA
+- `training.per_device_train_batch_size`: 1 for VL models
+- `training.gradient_accumulation_steps`: 4-16 for effective batch size
+
+## Competition Rules
+- BYOD (Bring Your Own Data)
+- No manual annotation allowed
+- Max 10K examples per dataset
+- Parquet submission format: image/prompt/response
+- Technical report ≤4 pages
+
+## Useful Commands
+```bash
+# Train model
+oumi train -c experiments/configs/your_config.yaml
+
+# Evaluate model
+python -m vlmevalkit.run --data VMCBench_DEV --model path/to/model
+
+# Check GPU usage
+nvidia-smi
+```
+
+## Important Links
+- Competition: https://dcvlr-neurips.github.io/
+- Oumi Docs: https://oumi.ai/docs/en/latest/
+- VLMEvalKit: https://vlmevalkit.readthedocs.io/
