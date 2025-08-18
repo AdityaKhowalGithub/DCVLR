@@ -1,0 +1,8 @@
+{
+    "exp_id": "llava15-memory-optimized",
+    "config_path": "experiments/configs/llava15_7b_openr1_qlora_v2.yaml",
+    "git_sha": "a701bddc9f6b8b728a0ee3b5e4d4f4573054fd5a",
+    "git_tag": "exp/a701bdd-llava15-memory-optimized",
+    "start_time": "2025-08-18T22:47:00+00:00",
+    "max_minutes": 120
+}

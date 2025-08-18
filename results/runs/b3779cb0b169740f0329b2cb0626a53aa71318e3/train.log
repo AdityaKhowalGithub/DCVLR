@@ -1,0 +1,205 @@
+
+   ____  _    _ __  __ _____
+  / __ \| |  | |  \/  |_   _|
+ | |  | | |  | | \  / | | |
+ | |  | | |  | | |\/| | | |
+ | |__| | |__| | |  | |_| |_
+  \____/ \____/|_|  |_|_____|
+
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+2025-08-18 23:09:12.486547: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1755558552.508127   58480 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1755558552.514730   58480 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1755558552.531774   58480 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1755558552.531797   58480 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1755558552.531800   58480 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1755558552.531802   58480 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+[2025-08-18 23:09:15,392][oumi][rank0][pid:58480][MainThread][ERROR]][base_config.py:147] Failed to merge 2 Omega configs:
+{'data': {'train': {'datasets': [], 'collator_name': None, 'collator_kwargs': {}, 'pack': False, 'stream': False, 'target_col': None, 'mixture_strategy': 'first_exhausted', 'seed': None, 'use_async_dataset': False, 'use_torchdata': None}, 'test': {'datasets': [], 'collator_name': None, 'collator_kwargs': {}, 'pack': False, 'stream': False, 'target_col': None, 'mixture_strategy': 'first_exhausted', 'seed': None, 'use_async_dataset': False, 'use_torchdata': None}, 'validation': {'datasets': [], 'collator_name': None, 'collator_kwargs': {}, 'pack': False, 'stream': False, 'target_col': None, 'mixture_strategy': 'first_exhausted', 'seed': None, 'use_async_dataset': False, 'use_torchdata': None}}, 'model': {'model_name': '???', 'adapter_model': None, 'tokenizer_name': None, 'tokenizer_pad_token': None, 'tokenizer_kwargs': {}, 'processor_kwargs': {}, 'model_max_length': None, 'load_pretrained_weights': True, 'trust_remote_code': False, 'torch_dtype_str': 'float32', 'compile': False, 'chat_template': None, 'attn_implementation': None, 'device_map': 'auto', 'model_kwargs': {}, 'enable_liger_kernel': False, 'shard_for_eval': False, 'freeze_layers': [], 'model_revision': None}, 'training': {'use_peft': False, 'trainer_type': <TrainerType.HF: 'hf'>, 'enable_gradient_checkpointing': False, 'gradient_checkpointing_kwargs': {}, 'output_dir': 'output', 'per_device_train_batch_size': 8, 'per_device_eval_batch_size': 8, 'gradient_accumulation_steps': 1, 'max_steps': -1, 'num_train_epochs': 3, 'save_epoch': False, 'save_steps': 500, 'save_final_model': True, 'seed': 42, 'data_seed': 42, 'use_deterministic': False, 'full_determinism': False, 'run_name': None, 'metrics_function': None, 'reward_functions': None, 'grpo': {'model_init_kwargs': {}, 'max_prompt_length': None, 'max_completion_length': None, 'num_generations': None, 'temperature': 0.9, 'remove_unused_columns': False, 'repetition_penalty': 1.0, 'use_vllm': False, 'vllm_mode': None, 'vllm_gpu_memory_utilization': 0.9, 'epsilon': 0.2, 'log_completions': False}, 'log_level': 'info', 'dep_log_level': 'warning', 'enable_wandb': False, 'enable_mlflow': False, 'enable_tensorboard': True, 'logging_strategy': 'steps', 'logging_dir': None, 'logging_steps': 50, 'logging_first_step': False, 'eval_strategy': 'no', 'eval_steps': 500, 'learning_rate': 5e-05, 'lr_scheduler_type': 'linear', 'lr_scheduler_kwargs': {}, 'warmup_ratio': None, 'warmup_steps': None, 'optimizer': 'adamw_torch', 'weight_decay': 0.0, 'adam_beta1': 0.9, 'adam_beta2': 0.999, 'adam_epsilon': 1e-08, 'sgd_momentum': 0.0, 'mixed_precision_dtype': <MixedPrecisionDtype.NONE: 'none'>, 'compile': False, 'include_performance_metrics': False, 'include_alternative_mfu_metrics': False, 'log_model_summary': False, 'resume_from_checkpoint': None, 'try_resume_from_last_checkpoint': False, 'dataloader_num_workers': 0, 'dataloader_persistent_workers': False, 'dataloader_prefetch_factor': None, 'dataloader_main_process_only': None, 'ddp_find_unused_parameters': None, 'max_grad_norm': 1.0, 'trainer_kwargs': {}, 'verl_config_overrides': {}, 'profiler': {'save_dir': None, 'enable_cpu_profiling': False, 'enable_cuda_profiling': False, 'record_shapes': False, 'profile_memory': False, 'with_stack': False, 'with_flops': False, 'with_modules': False, 'row_limit': 50, 'schedule': {'enable_schedule': False, 'wait': 0, 'warmup': 1, 'active': 3, 'repeat': 1, 'skip_first': 1}}, 'telemetry': {'telemetry_dir': 'telemetry', 'collect_telemetry_for_all_ranks': False, 'track_gpu_temperature': False}, 'empty_device_cache_steps': None, 'nccl_default_timeout_minutes': None, 'label_ignore_index': None}, 'peft': {'lora_r': 8, 'lora_alpha': 8, 'lora_dropout': 0.0, 'lora_target_modules': None, 'lora_modules_to_save': None, 'lora_bias': 'none', 'lora_init_weights': <LoraWeightInitialization.DEFAULT: 'default'>, 'lora_task_type': <TaskType.CAUSAL_LM: 'CAUSAL_LM'>, 'q_lora': False, 'q_lora_bits': 4, 'bnb_4bit_quant_type': 'fp4', 'llm_int8_skip_modules': None, 'use_bnb_nested_quant': False, 'bnb_4bit_quant_storage': 'uint8', 'bnb_4bit_compute_dtype': 'float32', 'peft_save_mode': <PeftSaveMode.ADAPTER_ONLY: 'adapter_only'>}, 'fsdp': {'enable_fsdp': False, 'sharding_strategy': <ShardingStrategy.FULL_SHARD: 'FULL_SHARD'>, 'cpu_offload': False, 'mixed_precision': None, 'backward_prefetch': <BackwardPrefetch.BACKWARD_PRE: 'BACKWARD_PRE'>, 'forward_prefetch': False, 'use_orig_params': None, 'state_dict_type': <StateDictType.FULL_STATE_DICT: 'FULL_STATE_DICT'>, 'auto_wrap_policy': <AutoWrapPolicy.NO_WRAP: 'NO_WRAP'>, 'min_num_params': 100000, 'transformer_layer_cls': None, 'sync_module_states': True}}
+
+{'model': {'model_name': 'microsoft/Phi-3-mini-4k-instruct', 'trust_remote_code': True, 'torch_dtype_str': 'bfloat16', 'model_max_length': 512}, 'data': {'train': {'collator_name': 'standard_sft', 'datasets': [{'dataset_name': 'hf_dataset', 'hf_dataset_path': 'imdb', 'split': 'train', 'text_column': 'text', 'max_samples': 50}]}}, 'training': {'output_dir': 'experiments/checkpoints/simple_text_training', 'trainer_type': 'TRL_SFT', 'per_device_train_batch_size': 2, 'gradient_accumulation_steps': 1, 'learning_rate': 1e-05, 'num_train_epochs': 1, 'logging_steps': 2, 'save_steps': 0, 'max_steps': 5, 'enable_gradient_checkpointing': True}, 'peft': {'q_lora': True, 'q_lora_bits': 4, 'bnb_4bit_quant_type': 'nf4', 'bnb_4bit_compute_dtype': 'bfloat16', 'lora_r': 4, 'lora_alpha': 8, 'lora_dropout': 0.05, 'lora_task_type': 'CAUSAL_LM'}}
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/oumi/core/configs/base_config.py", line 143, in from_yaml_and_arg_list
+    config = OmegaConf.merge(*all_configs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/omegaconf.py", line 274, in merge
+    target.merge_with(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 507, in merge_with
+    self._format_and_raise(key=None, value=None, cause=e)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/base.py", line 229, in _format_and_raise
+    format_and_raise(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/_utils.py", line 826, in format_and_raise
+    _raise(ex, cause)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/_utils.py", line 804, in _raise
+    raise ex.with_traceback(sys.exc_info()[2])  # set env var OC_CAUSE=1 for full trace
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 502, in merge_with
+    self._merge_with(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 530, in _merge_with
+    BaseContainer._map_merge(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 396, in _map_merge
+    dest_node._merge_with(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 530, in _merge_with
+    BaseContainer._map_merge(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 396, in _map_merge
+    dest_node._merge_with(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 530, in _merge_with
+    BaseContainer._map_merge(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 396, in _map_merge
+    dest_node._merge_with(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 536, in _merge_with
+    BaseContainer._list_merge(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 472, in _list_merge
+    item = OmegaConf.merge(prototype, item)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/omegaconf.py", line 274, in merge
+    target.merge_with(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 507, in merge_with
+    self._format_and_raise(key=None, value=None, cause=e)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/base.py", line 229, in _format_and_raise
+    format_and_raise(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/_utils.py", line 826, in format_and_raise
+    _raise(ex, cause)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/_utils.py", line 804, in _raise
+    raise ex.with_traceback(sys.exc_info()[2])  # set env var OC_CAUSE=1 for full trace
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 502, in merge_with
+    self._merge_with(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 530, in _merge_with
+    BaseContainer._map_merge(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 432, in _map_merge
+    dest[key] = src._get_node(key)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/dictconfig.py", line 308, in __setitem__
+    self._format_and_raise(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/base.py", line 229, in _format_and_raise
+    format_and_raise(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/_utils.py", line 826, in format_and_raise
+    _raise(ex, cause)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/_utils.py", line 804, in _raise
+    raise ex.with_traceback(sys.exc_info()[2])  # set env var OC_CAUSE=1 for full trace
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/dictconfig.py", line 306, in __setitem__
+    self.__set_impl(key=key, value=value)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/dictconfig.py", line 316, in __set_impl
+    self._set_item_impl(key, value)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 569, in _set_item_impl
+    self._validate_set(key, value)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/dictconfig.py", line 179, in _validate_set
+    target = self._get_node(key) if key is not None else self
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/dictconfig.py", line 473, in _get_node
+    self._validate_get(key)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/dictconfig.py", line 163, in _validate_get
+    self._format_and_raise(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/base.py", line 229, in _format_and_raise
+    format_and_raise(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/_utils.py", line 906, in format_and_raise
+    _raise(ex, cause)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/_utils.py", line 804, in _raise
+    raise ex.with_traceback(sys.exc_info()[2])  # set env var OC_CAUSE=1 for full trace
+omegaconf.errors.ConfigKeyError: Key 'hf_dataset_path' not in 'DatasetParams'
+    full_key: hf_dataset_path
+    reference_type=DatasetParams
+    object_type=DatasetParams
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/bin/oumi", line 8, in <module>
+    sys.exit(run())
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/oumi/cli/main.py", line 142, in run
+    return app()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/typer/main.py", line 341, in __call__
+    raise e
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/typer/main.py", line 324, in __call__
+    return get_command(self)(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/click/core.py", line 1161, in __call__
+    return self.main(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/typer/core.py", line 757, in main
+    return _main(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/typer/core.py", line 195, in _main
+    rv = self.invoke(ctx)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/click/core.py", line 1443, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/click/core.py", line 788, in invoke
+    return __callback(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/typer/main.py", line 699, in wrapper
+    return callback(**use_params)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/oumi/cli/train.py", line 63, in train
+    parsed_config: TrainingConfig = TrainingConfig.from_yaml_and_arg_list(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/oumi/core/configs/base_config.py", line 143, in from_yaml_and_arg_list
+    config = OmegaConf.merge(*all_configs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/omegaconf.py", line 274, in merge
+    target.merge_with(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 507, in merge_with
+    self._format_and_raise(key=None, value=None, cause=e)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/base.py", line 229, in _format_and_raise
+    format_and_raise(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/_utils.py", line 826, in format_and_raise
+    _raise(ex, cause)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/_utils.py", line 804, in _raise
+    raise ex.with_traceback(sys.exc_info()[2])  # set env var OC_CAUSE=1 for full trace
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 502, in merge_with
+    self._merge_with(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 530, in _merge_with
+    BaseContainer._map_merge(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 396, in _map_merge
+    dest_node._merge_with(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 530, in _merge_with
+    BaseContainer._map_merge(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 396, in _map_merge
+    dest_node._merge_with(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 530, in _merge_with
+    BaseContainer._map_merge(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 396, in _map_merge
+    dest_node._merge_with(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 536, in _merge_with
+    BaseContainer._list_merge(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 472, in _list_merge
+    item = OmegaConf.merge(prototype, item)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/omegaconf.py", line 274, in merge
+    target.merge_with(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 507, in merge_with
+    self._format_and_raise(key=None, value=None, cause=e)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/base.py", line 229, in _format_and_raise
+    format_and_raise(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/_utils.py", line 826, in format_and_raise
+    _raise(ex, cause)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/_utils.py", line 804, in _raise
+    raise ex.with_traceback(sys.exc_info()[2])  # set env var OC_CAUSE=1 for full trace
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 502, in merge_with
+    self._merge_with(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 530, in _merge_with
+    BaseContainer._map_merge(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 432, in _map_merge
+    dest[key] = src._get_node(key)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/dictconfig.py", line 308, in __setitem__
+    self._format_and_raise(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/base.py", line 229, in _format_and_raise
+    format_and_raise(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/_utils.py", line 826, in format_and_raise
+    _raise(ex, cause)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/_utils.py", line 804, in _raise
+    raise ex.with_traceback(sys.exc_info()[2])  # set env var OC_CAUSE=1 for full trace
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/dictconfig.py", line 306, in __setitem__
+    self.__set_impl(key=key, value=value)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/dictconfig.py", line 316, in __set_impl
+    self._set_item_impl(key, value)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/basecontainer.py", line 569, in _set_item_impl
+    self._validate_set(key, value)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/dictconfig.py", line 179, in _validate_set
+    target = self._get_node(key) if key is not None else self
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/dictconfig.py", line 473, in _get_node
+    self._validate_get(key)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/dictconfig.py", line 163, in _validate_get
+    self._format_and_raise(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/base.py", line 229, in _format_and_raise
+    format_and_raise(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/_utils.py", line 906, in format_and_raise
+    _raise(ex, cause)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/omegaconf/_utils.py", line 804, in _raise
+    raise ex.with_traceback(sys.exc_info()[2])  # set env var OC_CAUSE=1 for full trace
+omegaconf.errors.ConfigKeyError: Key 'hf_dataset_path' not in 'DatasetParams'
+    full_key: hf_dataset_path
+    reference_type=DatasetParams
+    object_type=DatasetParams

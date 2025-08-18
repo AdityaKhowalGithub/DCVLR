@@ -1,0 +1,1307 @@
+[2025-08-18 19:56:04,558][oumi][rank0][pid:15376][MainThread][INFO]][train.py:281] TrainingConfig:
+TrainingConfig(data=DataParams(train=DatasetSplitParams(datasets=[DatasetParams(dataset_name='hf_vision',
+                                                                                dataset_path=None,
+                                                                                subset=None,
+                                                                                split='train',
+                                                                                dataset_kwargs={'answer_column': 'solution',
+                                                                                                'hf_dataset_path': 'lmms-lab/multimodal-open-r1-8k-verified',
+                                                                                                'image_column': 'image',
+                                                                                                'processor_name': 'Qwen/Qwen2.5-VL-3B-Instruct',
+                                                                                                'question_column': 'problem',
+                                                                                                'return_conversations': True,
+                                                                                                'return_tensors': True},
+                                                                                sample_count=None,
+                                                                                mixture_proportion=None,
+                                                                                shuffle=True,
+                                                                                seed=42,
+                                                                                shuffle_buffer_size=1000,
+                                                                                trust_remote_code=True,
+                                                                                transform_num_workers='auto')],
+                                                        collator_name='vision_language_sft',
+                                                        collator_kwargs={},
+                                                        pack=False,
+                                                        stream=False,
+                                                        target_col=None,
+                                                        mixture_strategy='first_exhausted',
+                                                        seed=None,
+                                                        use_async_dataset=False,
+                                                        use_torchdata=True),
+                               test=DatasetSplitParams(datasets=[],
+                                                       collator_name=None,
+                                                       collator_kwargs={},
+                                                       pack=False,
+                                                       stream=False,
+                                                       target_col=None,
+                                                       mixture_strategy='first_exhausted',
+                                                       seed=None,
+                                                       use_async_dataset=False,
+                                                       use_torchdata=None),
+                               validation=DatasetSplitParams(datasets=[],
+                                                             collator_name=None,
+                                                             collator_kwargs={},
+                                                             pack=False,
+                                                             stream=False,
+                                                             target_col=None,
+                                                             mixture_strategy='first_exhausted',
+                                                             seed=None,
+                                                             use_async_dataset=False,
+                                                             use_torchdata=None)),
+               model=ModelParams(model_name='Qwen/Qwen2.5-VL-3B-Instruct',
+                                 adapter_model=None,
+                                 tokenizer_name=None,
+                                 tokenizer_pad_token=None,
+                                 tokenizer_kwargs={},
+                                 processor_kwargs={},
+                                 model_max_length=8192,
+                                 load_pretrained_weights=True,
+                                 trust_remote_code=True,
+                                 torch_dtype_str='bfloat16',
+                                 compile=False,
+                                 chat_template='qwen2-vl-instruct',
+                                 attn_implementation='sdpa',
+                                 device_map='auto',
+                                 model_kwargs={},
+                                 enable_liger_kernel=False,
+                                 shard_for_eval=False,
+                                 freeze_layers=[],
+                                 model_revision=None),
+               training=TrainingParams(use_peft=False,
+                                       trainer_type=<TrainerType.TRL_SFT: 'trl_sft'>,
+                                       enable_gradient_checkpointing=False,
+                                       gradient_checkpointing_kwargs={},
+                                       output_dir='experiments/checkpoints/qwen25vl3b_openr1_qlora',
+                                       per_device_train_batch_size=1,
+                                       per_device_eval_batch_size=8,
+                                       gradient_accumulation_steps=8,
+                                       max_steps=-1,
+                                       num_train_epochs=1,
+                                       save_epoch=False,
+                                       save_steps=0,
+                                       save_final_model=True,
+                                       seed=42,
+                                       data_seed=42,
+                                       use_deterministic=False,
+                                       full_determinism=False,
+                                       run_name=None,
+                                       metrics_function=None,
+                                       reward_functions=None,
+                                       grpo=GrpoParams(model_init_kwargs={},
+                                                       max_prompt_length=None,
+                                                       max_completion_length=None,
+                                                       num_generations=None,
+                                                       temperature=0.9,
+                                                       remove_unused_columns=False,
+                                                       repetition_penalty=1.0,
+                                                       use_vllm=False,
+                                                       vllm_mode=None,
+                                                       vllm_gpu_memory_utilization=0.9,
+                                                       epsilon=0.2,
+                                                       log_completions=False),
+                                       log_level='info',
+                                       dep_log_level='warning',
+                                       enable_wandb=False,
+                                       enable_mlflow=False,
+                                       enable_tensorboard=True,
+                                       logging_strategy='steps',
+                                       logging_dir=None,
+                                       logging_steps=50,
+                                       logging_first_step=False,
+                                       eval_strategy='no',
+                                       eval_steps=500,
+                                       learning_rate=0.0001,
+                                       lr_scheduler_type='linear',
+                                       lr_scheduler_kwargs={},
+                                       warmup_ratio=None,
+                                       warmup_steps=None,
+                                       optimizer='adamw_torch',
+                                       weight_decay=0.0,
+                                       adam_beta1=0.9,
+                                       adam_beta2=0.999,
+                                       adam_epsilon=1e-08,
+                                       sgd_momentum=0.0,
+                                       mixed_precision_dtype=<MixedPrecisionDtype.NONE: 'none'>,
+                                       compile=False,
+                                       include_performance_metrics=True,
+                                       include_alternative_mfu_metrics=False,
+                                       log_model_summary=True,
+                                       resume_from_checkpoint=None,
+                                       try_resume_from_last_checkpoint=False,
+                                       dataloader_num_workers=0,
+                                       dataloader_persistent_workers=False,
+                                       dataloader_prefetch_factor=None,
+                                       dataloader_main_process_only=None,
+                                       ddp_find_unused_parameters=None,
+                                       max_grad_norm=1.0,
+                                       trainer_kwargs={'dataset_kwargs': {'skip_prepare_dataset': True},
+                                                       'max_seq_length': 8192,
+                                                       'remove_unused_columns': False},
+                                       verl_config_overrides={},
+                                       profiler=ProfilerParams(save_dir=None,
+                                                               enable_cpu_profiling=False,
+                                                               enable_cuda_profiling=False,
+                                                               record_shapes=False,
+                                                               profile_memory=False,
+                                                               with_stack=False,
+                                                               with_flops=False,
+                                                               with_modules=False,
+                                                               row_limit=50,
+                                                               schedule=ProfilerScheduleParams(enable_schedule=False,
+                                                                                               wait=0,
+                                                                                               warmup=1,
+                                                                                               active=3,
+                                                                                               repeat=1,
+                                                                                               skip_first=1)),
+                                       telemetry=TelemetryParams(telemetry_dir='telemetry',
+                                                                 collect_telemetry_for_all_ranks=False,
+                                                                 track_gpu_temperature=False),
+                                       empty_device_cache_steps=None,
+                                       nccl_default_timeout_minutes=None,
+                                       label_ignore_index=None),
+               peft=PeftParams(lora_r=16,
+                               lora_alpha=32,
+                               lora_dropout=0.05,
+                               lora_target_modules=None,
+                               lora_modules_to_save=None,
+                               lora_bias='none',
+                               lora_init_weights=<LoraWeightInitialization.DEFAULT: 'default'>,
+                               lora_task_type=<TaskType.CAUSAL_LM: 'CAUSAL_LM'>,
+                               q_lora=True,
+                               q_lora_bits=4,
+                               bnb_4bit_quant_type='nf4',
+                               llm_int8_skip_modules=None,
+                               use_bnb_nested_quant=False,
+                               bnb_4bit_quant_storage='uint8',
+                               bnb_4bit_compute_dtype='bfloat16',
+                               peft_save_mode=<PeftSaveMode.ADAPTER_ONLY: 'adapter_only'>),
+               fsdp=FSDPParams(enable_fsdp=False,
+                               sharding_strategy=<ShardingStrategy.FULL_SHARD: 'FULL_SHARD'>,
+                               cpu_offload=False,
+                               mixed_precision=None,
+                               backward_prefetch=<BackwardPrefetch.BACKWARD_PRE: 'BACKWARD_PRE'>,
+                               forward_prefetch=False,
+                               use_orig_params=None,
+                               state_dict_type=<StateDictType.FULL_STATE_DICT: 'FULL_STATE_DICT'>,
+                               auto_wrap_policy=<AutoWrapPolicy.NO_WRAP: 'NO_WRAP'>,
+                               min_num_params=100000,
+                               transformer_layer_cls=None,
+                               sync_module_states=True))
+[2025-08-18 19:56:04,675][oumi][rank0][pid:15376][MainThread][INFO]][models.py:433] Setting tokenizer to use the 'right' padding side for model 'Qwen/Qwen2.5-VL-3B-Instruct'. The 'right' padding side is configured as the default value for this model type.
+[2025-08-18 19:56:05,570][oumi][rank0][pid:15376][MainThread][INFO]][models.py:479] Using the chat template 'qwen2-vl-instruct' specified in model config for model 'Qwen/Qwen2.5-VL-3B-Instruct'. 
+[2025-08-18 19:56:06,898][oumi][rank0][pid:15376][MainThread][WARNING]][data.py:66] Using torchdata preprocessing pipeline. This is currently in beta and may not be stable.
+[2025-08-18 19:56:06,898][oumi][rank0][pid:15376][MainThread][INFO]][base_map_dataset.py:91] Creating map dataset (type: HuggingFaceVisionDataset)... dataset_name: 'lmms-lab/multimodal-open-r1-8k-verified'
+[2025-08-18 19:56:11,236][oumi][rank0][pid:15376][MainThread][INFO]][base_map_dataset.py:487] Dataset Info:
+	Split: train
+	Version: 0.0.0
+	Dataset size: 482718016
+	Download size: 376653144
+	Size: 859371160 bytes
+	Rows: 7689
+	Columns: ['image', 'problem', 'solution', 'original_question', 'original_answer']
+[2025-08-18 19:56:12,047][oumi][rank0][pid:15376][MainThread][INFO]][base_map_dataset.py:426] Loaded DataFrame with shape: (7689, 5). Columns:
+image                object
+problem              object
+solution             object
+original_question    object
+original_answer      object
+dtype: object
+[2025-08-18 19:56:13,291][oumi][rank0][pid:15376][MainThread][INFO]][models.py:228] Building model using device_map: auto (DeviceRankInfo(world_size=1, rank=0, local_world_size=1, local_rank=0))...
+[2025-08-18 19:56:13,351][oumi][rank0][pid:15376][MainThread][INFO]][models.py:300] Using model class: <class 'transformers.models.auto.modeling_auto.AutoModelForVision2Seq'> to instantiate model.
+[2025-08-18 19:56:29,583][oumi][rank0][pid:15376][MainThread][INFO]][torch_utils.py:289] 
+Model Parameters Summary:
+🔢 Total     parameters: 3,754,622,976
+🔗 Embedding parameters: 311,164,928
+🎯 Trainable parameters: 3,754,622,976
+🔒 Frozen    parameters: 0 (0.00%)
+
+[2025-08-18 19:56:29,589][oumi][rank0][pid:15376][MainThread][INFO]][torch_utils.py:157] Model summary:
+Qwen2_5_VLForConditionalGeneration(
+  (visual): Qwen2_5_VisionTransformerPretrainedModel(
+    (patch_embed): Qwen2_5_VisionPatchEmbed(
+      (proj): Conv3d(3, 1280, kernel_size=(2, 14, 14), stride=(2, 14, 14), bias=False)
+    )
+    (rotary_pos_emb): Qwen2_5_VisionRotaryEmbedding()
+    (blocks): ModuleList(
+      (0-31): 32 x Qwen2_5_VLVisionBlock(
+        (norm1): Qwen2RMSNorm((1280,), eps=1e-06)
+        (norm2): Qwen2RMSNorm((1280,), eps=1e-06)
+        (attn): Qwen2_5_VLVisionSdpaAttention(
+          (qkv): Linear(in_features=1280, out_features=3840, bias=True)
+          (proj): Linear(in_features=1280, out_features=1280, bias=True)
+        )
+        (mlp): Qwen2_5_VLMLP(
+          (gate_proj): Linear(in_features=1280, out_features=3420, bias=True)
+          (up_proj): Linear(in_features=1280, out_features=3420, bias=True)
+          (down_proj): Linear(in_features=3420, out_features=1280, bias=True)
+          (act_fn): SiLU()
+        )
+      )
+    )
+    (merger): Qwen2_5_VLPatchMerger(
+      (ln_q): Qwen2RMSNorm((1280,), eps=1e-06)
+      (mlp): Sequential(
+        (0): Linear(in_features=5120, out_features=5120, bias=True)
+        (1): GELU(approximate='none')
+        (2): Linear(in_features=5120, out_features=2048, bias=True)
+      )
+    )
+  )
+  (model): Qwen2_5_VLModel(
+    (embed_tokens): Embedding(151936, 2048)
+    (layers): ModuleList(
+      (0-35): 36 x Qwen2_5_VLDecoderLayer(
+        (self_attn): Qwen2_5_VLSdpaAttention(
+          (q_proj): Linear(in_features=2048, out_features=2048, bias=True)
+          (k_proj): Linear(in_features=2048, out_features=256, bias=True)
+          (v_proj): Linear(in_features=2048, out_features=256, bias=True)
+          (o_proj): Linear(in_features=2048, out_features=2048, bias=False)
+          (rotary_emb): Qwen2_5_VLRotaryEmbedding()
+        )
+        (mlp): Qwen2MLP(
+          (gate_proj): Linear(in_features=2048, out_features=11008, bias=False)
+          (up_proj): Linear(in_features=2048, out_features=11008, bias=False)
+          (down_proj): Linear(in_features=11008, out_features=2048, bias=False)
+          (act_fn): SiLU()
+        )
+        (input_layernorm): Qwen2RMSNorm((2048,), eps=1e-06)
+        (post_attention_layernorm): Qwen2RMSNorm((2048,), eps=1e-06)
+      )
+    )
+    (norm): Qwen2RMSNorm((2048,), eps=1e-06)
+    (rotary_emb): Qwen2_5_VLRotaryEmbedding()
+  )
+  (lm_head): Linear(in_features=2048, out_features=151936, bias=False)
+)
+
+Modules (874):
+ (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLForConditionalGeneration'>)
+visual (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VisionTransformerPretrainedModel'>)
+visual.patch_embed (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VisionPatchEmbed'>)
+visual.patch_embed.proj (<class 'torch.nn.modules.conv.Conv3d'>)
+visual.rotary_pos_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VisionRotaryEmbedding'>)
+visual.blocks (<class 'torch.nn.modules.container.ModuleList'>)
+visual.blocks.0 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.0.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.0.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.0.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.0.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.0.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.0.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.0.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.0.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.0.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.0.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.1.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.1.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.1.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.1.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.1.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.1.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.1.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.1.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.1.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.1.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.2.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.2.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.2.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.2.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.2.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.2.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.2.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.2.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.2.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.2.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.3 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.3.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.3.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.3.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.3.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.3.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.3.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.3.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.3.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.3.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.3.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.4 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.4.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.4.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.4.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.4.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.4.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.4.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.4.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.4.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.4.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.4.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.5 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.5.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.5.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.5.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.5.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.5.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.5.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.5.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.5.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.5.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.5.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.6 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.6.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.6.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.6.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.6.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.6.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.6.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.6.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.6.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.6.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.6.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.7 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.7.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.7.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.7.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.7.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.7.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.7.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.7.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.7.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.7.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.7.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.8 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.8.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.8.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.8.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.8.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.8.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.8.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.8.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.8.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.8.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.8.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.9 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.9.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.9.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.9.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.9.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.9.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.9.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.9.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.9.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.9.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.9.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.10 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.10.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.10.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.10.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.10.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.10.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.10.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.10.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.10.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.10.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.10.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.11 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.11.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.11.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.11.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.11.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.11.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.11.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.11.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.11.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.11.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.11.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.12 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.12.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.12.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.12.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.12.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.12.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.12.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.12.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.12.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.12.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.12.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.13 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.13.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.13.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.13.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.13.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.13.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.13.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.13.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.13.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.13.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.13.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.14 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.14.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.14.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.14.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.14.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.14.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.14.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.14.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.14.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.14.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.14.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.15 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.15.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.15.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.15.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.15.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.15.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.15.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.15.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.15.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.15.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.15.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.16 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.16.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.16.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.16.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.16.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.16.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.16.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.16.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.16.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.16.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.16.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.17 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.17.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.17.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.17.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.17.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.17.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.17.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.17.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.17.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.17.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.17.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.18 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.18.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.18.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.18.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.18.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.18.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.18.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.18.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.18.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.18.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.18.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.19 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.19.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.19.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.19.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.19.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.19.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.19.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.19.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.19.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.19.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.19.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.20 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.20.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.20.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.20.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.20.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.20.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.20.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.20.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.20.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.20.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.20.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.21 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.21.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.21.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.21.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.21.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.21.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.21.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.21.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.21.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.21.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.21.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.22 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.22.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.22.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.22.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.22.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.22.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.22.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.22.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.22.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.22.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.22.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.23 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.23.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.23.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.23.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.23.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.23.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.23.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.23.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.23.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.23.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.23.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.24 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.24.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.24.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.24.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.24.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.24.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.24.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.24.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.24.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.24.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.24.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.25 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.25.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.25.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.25.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.25.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.25.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.25.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.25.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.25.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.25.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.25.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.26 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.26.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.26.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.26.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.26.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.26.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.26.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.26.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.26.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.26.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.26.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.27 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.27.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.27.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.27.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.27.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.27.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.27.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.27.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.27.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.27.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.27.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.28 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.28.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.28.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.28.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.28.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.28.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.28.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.28.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.28.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.28.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.28.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.29 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.29.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.29.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.29.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.29.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.29.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.29.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.29.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.29.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.29.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.29.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.30 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.30.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.30.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.30.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.30.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.30.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.30.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.30.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.30.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.30.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.30.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.blocks.31 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionBlock'>)
+visual.blocks.31.norm1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.31.norm2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.blocks.31.attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLVisionSdpaAttention'>)
+visual.blocks.31.attn.qkv (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.31.attn.proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.31.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLMLP'>)
+visual.blocks.31.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.31.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.31.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+visual.blocks.31.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+visual.merger (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLPatchMerger'>)
+visual.merger.ln_q (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+visual.merger.mlp (<class 'torch.nn.modules.container.Sequential'>)
+visual.merger.mlp.0 (<class 'torch.nn.modules.linear.Linear'>)
+visual.merger.mlp.1 (<class 'torch.nn.modules.activation.GELU'>)
+visual.merger.mlp.2 (<class 'torch.nn.modules.linear.Linear'>)
+model (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLModel'>)
+model.embed_tokens (<class 'torch.nn.modules.sparse.Embedding'>)
+model.layers (<class 'torch.nn.modules.container.ModuleList'>)
+model.layers.0 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.0.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.0.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.0.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.0.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.0.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.0.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.0.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.0.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.0.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.0.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.0.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.0.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.0.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.1 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.1.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.1.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.1.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.1.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.1.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.1.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.1.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.1.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.1.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.1.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.1.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.1.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.1.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.2 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.2.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.2.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.2.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.2.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.2.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.2.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.2.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.2.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.2.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.2.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.2.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.2.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.2.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.3 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.3.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.3.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.3.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.3.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.3.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.3.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.3.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.3.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.3.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.3.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.3.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.3.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.3.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.4 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.4.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.4.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.4.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.4.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.4.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.4.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.4.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.4.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.4.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.4.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.4.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.4.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.4.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.5 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.5.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.5.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.5.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.5.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.5.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.5.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.5.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.5.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.5.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.5.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.5.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.5.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.5.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.6 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.6.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.6.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.6.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.6.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.6.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.6.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.6.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.6.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.6.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.6.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.6.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.6.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.6.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.7 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.7.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.7.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.7.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.7.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.7.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.7.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.7.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.7.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.7.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.7.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.7.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.7.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.7.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.8 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.8.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.8.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.8.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.8.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.8.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.8.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.8.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.8.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.8.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.8.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.8.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.8.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.8.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.9 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.9.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.9.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.9.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.9.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.9.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.9.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.9.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.9.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.9.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.9.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.9.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.9.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.9.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.10 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.10.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.10.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.10.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.10.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.10.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.10.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.10.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.10.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.10.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.10.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.10.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.10.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.10.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.11 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.11.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.11.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.11.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.11.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.11.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.11.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.11.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.11.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.11.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.11.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.11.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.11.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.11.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.12 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.12.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.12.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.12.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.12.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.12.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.12.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.12.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.12.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.12.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.12.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.12.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.12.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.12.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.13 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.13.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.13.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.13.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.13.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.13.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.13.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.13.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.13.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.13.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.13.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.13.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.13.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.13.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.14 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.14.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.14.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.14.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.14.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.14.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.14.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.14.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.14.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.14.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.14.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.14.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.14.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.14.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.15 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.15.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.15.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.15.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.15.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.15.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.15.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.15.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.15.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.15.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.15.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.15.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.15.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.15.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.16 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.16.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.16.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.16.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.16.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.16.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.16.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.16.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.16.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.16.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.16.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.16.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.16.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.16.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.17 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.17.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.17.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.17.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.17.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.17.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.17.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.17.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.17.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.17.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.17.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.17.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.17.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.17.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.18 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.18.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.18.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.18.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.18.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.18.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.18.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.18.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.18.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.18.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.18.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.18.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.18.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.18.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.19 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.19.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.19.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.19.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.19.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.19.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.19.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.19.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.19.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.19.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.19.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.19.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.19.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.19.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.20 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.20.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.20.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.20.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.20.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.20.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.20.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.20.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.20.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.20.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.20.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.20.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.20.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.20.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.21 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.21.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.21.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.21.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.21.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.21.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.21.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.21.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.21.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.21.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.21.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.21.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.21.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.21.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.22 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.22.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.22.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.22.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.22.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.22.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.22.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.22.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.22.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.22.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.22.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.22.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.22.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.22.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.23 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.23.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.23.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.23.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.23.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.23.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.23.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.23.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.23.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.23.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.23.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.23.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.23.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.23.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.24 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.24.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.24.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.24.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.24.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.24.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.24.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.24.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.24.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.24.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.24.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.24.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.24.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.24.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.25 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.25.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.25.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.25.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.25.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.25.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.25.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.25.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.25.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.25.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.25.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.25.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.25.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.25.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.26 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.26.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.26.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.26.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.26.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.26.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.26.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.26.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.26.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.26.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.26.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.26.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.26.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.26.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.27 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.27.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.27.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.27.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.27.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.27.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.27.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.27.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.27.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.27.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.27.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.27.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.27.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.27.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.28 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.28.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.28.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.28.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.28.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.28.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.28.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.28.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.28.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.28.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.28.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.28.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.28.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.28.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.29 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.29.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.29.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.29.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.29.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.29.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.29.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.29.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.29.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.29.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.29.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.29.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.29.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.29.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.30 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.30.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.30.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.30.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.30.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.30.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.30.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.30.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.30.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.30.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.30.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.30.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.30.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.30.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.31 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.31.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.31.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.31.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.31.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.31.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.31.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.31.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.31.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.31.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.31.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.31.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.31.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.31.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.32 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.32.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.32.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.32.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.32.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.32.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.32.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.32.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.32.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.32.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.32.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.32.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.32.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.32.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.33 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.33.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.33.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.33.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.33.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.33.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.33.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.33.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.33.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.33.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.33.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.33.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.33.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.33.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.34 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.34.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.34.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.34.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.34.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.34.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.34.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.34.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.34.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.34.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.34.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.34.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.34.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.34.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.35 (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLDecoderLayer'>)
+model.layers.35.self_attn (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLSdpaAttention'>)
+model.layers.35.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.35.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.35.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.35.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.35.self_attn.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+model.layers.35.mlp (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2MLP'>)
+model.layers.35.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.35.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.35.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+model.layers.35.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+model.layers.35.input_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.layers.35.post_attention_layernorm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.norm (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2RMSNorm'>)
+model.rotary_emb (<class 'transformers.models.qwen2_5_vl.modeling_qwen2_5_vl.Qwen2_5_VLRotaryEmbedding'>)
+lm_head (<class 'torch.nn.modules.linear.Linear'>)
+
+[2025-08-18 19:56:29,927][oumi][rank0][pid:15376][MainThread][INFO]][torch_profiler_utils.py:164] PROF: Torch Profiler disabled!
+[2025-08-18 19:56:29,927][oumi][rank0][pid:15376][MainThread][WARNING]][callbacks.py:72] MFU logging requires packed datasets. Skipping MFU callbacks.
+[2025-08-18 19:56:29,970][oumi][rank0][pid:15376][MainThread][INFO]][training.py:62] SFTConfig(output_dir='experiments/checkpoints/qwen25vl3b_openr1_qlora',
+          overwrite_output_dir=False,
+          do_train=False,
+          do_eval=False,
+          do_predict=False,
+          eval_strategy=<IntervalStrategy.NO: 'no'>,
+          prediction_loss_only=False,
+          per_device_train_batch_size=1,
+          per_device_eval_batch_size=8,
+          per_gpu_train_batch_size=None,
+          per_gpu_eval_batch_size=None,
+          gradient_accumulation_steps=8,
+          eval_accumulation_steps=None,
+          eval_delay=0,
+          torch_empty_cache_steps=None,
+          learning_rate=0.0001,
+          weight_decay=0.0,
+          adam_beta1=0.9,
+          adam_beta2=0.999,
+          adam_epsilon=1e-08,
+          max_grad_norm=1.0,
+          num_train_epochs=1,
+          max_steps=-1,
+          lr_scheduler_type=<SchedulerType.LINEAR: 'linear'>,
+          lr_scheduler_kwargs={},
+          warmup_ratio=0.0,
+          warmup_steps=0,
+          log_level='warning',
+          log_level_replica='warning',
+          log_on_each_node=True,
+          logging_dir='experiments/checkpoints/qwen25vl3b_openr1_qlora/runs/Aug18_19-56-29_104-171-203-59',
+          logging_strategy=<IntervalStrategy.STEPS: 'steps'>,
+          logging_first_step=False,
+          logging_steps=50,
+          logging_nan_inf_filter=True,
+          save_strategy=<SaveStrategy.NO: 'no'>,
+          save_steps=0,
+          save_total_limit=None,
+          save_safetensors=True,
+          save_on_each_node=False,
+          save_only_model=False,
+          restore_callback_states_from_checkpoint=False,
+          no_cuda=False,
+          use_cpu=False,
+          use_mps_device=False,
+          seed=42,
+          data_seed=42,
+          jit_mode_eval=False,
+          use_ipex=False,
+          bf16=False,
+          fp16=False,
+          fp16_opt_level='O1',
+          half_precision_backend='auto',
+          bf16_full_eval=False,
+          fp16_full_eval=False,
+          tf32=None,
+          local_rank=0,
+          ddp_backend=None,
+          tpu_num_cores=None,
+          tpu_metrics_debug=False,
+          debug=[],
+          dataloader_drop_last=False,
+          eval_steps=500,
+          dataloader_num_workers=0,
+          dataloader_prefetch_factor=None,
+          past_index=-1,
+          run_name='experiments/checkpoints/qwen25vl3b_openr1_qlora',
+          disable_tqdm=False,
+          remove_unused_columns=False,
+          label_names=None,
+          load_best_model_at_end=False,
+          metric_for_best_model=None,
+          greater_is_better=None,
+          ignore_data_skip=False,
+          fsdp=[],
+          fsdp_min_num_params=0,
+          fsdp_config={'min_num_params': 0,
+                       'xla': False,
+                       'xla_fsdp_grad_ckpt': False,
+                       'xla_fsdp_v2': False},
+          tp_size=0,
+          fsdp_transformer_layer_cls_to_wrap=None,
+          accelerator_config=AcceleratorConfig(split_batches=False,
+                                               dispatch_batches=None,
+                                               even_batches=True,
+                                               use_seedable_sampler=True,
+                                               non_blocking=False,
+                                               gradient_accumulation_kwargs=None,
+                                               use_configured_state=False),
+          deepspeed=None,
+          label_smoothing_factor=0.0,
+          optim=<OptimizerNames.ADAMW_TORCH: 'adamw_torch'>,
+          optim_args=None,
+          adafactor=False,
+          group_by_length=False,
+          length_column_name='length',
+          report_to=['tensorboard'],
+          ddp_find_unused_parameters=None,
+          ddp_bucket_cap_mb=None,
+          ddp_broadcast_buffers=None,
+          dataloader_pin_memory=True,
+          dataloader_persistent_workers=False,
+          skip_memory_metrics=True,
+          use_legacy_prediction_loop=False,
+          push_to_hub=False,
+          resume_from_checkpoint=None,
+          hub_model_id=None,
+          hub_strategy=<HubStrategy.EVERY_SAVE: 'every_save'>,
+          hub_token=None,
+          hub_private_repo=None,
+          hub_always_push=False,
+          gradient_checkpointing=False,
+          gradient_checkpointing_kwargs={},
+          include_inputs_for_metrics=False,
+          include_for_metrics=[],
+          eval_do_concat_batches=True,
+          fp16_backend='auto',
+          push_to_hub_model_id=None,
+          push_to_hub_organization=None,
+          push_to_hub_token=None,
+          mp_parameters='',
+          auto_find_batch_size=False,
+          full_determinism=False,
+          torchdynamo=None,
+          ray_scope='last',
+          ddp_timeout=1800,
+          torch_compile=False,
+          torch_compile_backend=None,
+          torch_compile_mode=None,
+          include_tokens_per_second=True,
+          include_num_input_tokens_seen=True,
+          neftune_noise_alpha=None,
+          optim_target_modules=None,
+          batch_eval_metrics=False,
+          eval_on_start=False,
+          use_liger_kernel=False,
+          eval_use_gather_object=False,
+          average_tokens_across_devices=False,
+          model_init_kwargs=None,
+          dataset_text_field='text',
+          dataset_kwargs={'skip_prepare_dataset': True},
+          dataset_num_proc=None,
+          eos_token=None,
+          pad_token=None,
+          max_length=8192,
+          packing=False,
+          padding_free=False,
+          pad_to_multiple_of=None,
+          eval_packing=None,
+          completion_only_loss=None,
+          activation_offloading=False,
+          max_seq_length=8192)
+[2025-08-18 19:56:30,010][oumi][rank0][pid:15376][MainThread][INFO]][device_utils.py:343] GPU Metrics Before Training: GPU runtime info: NVidiaGpuRuntimeInfo(device_index=0, device_count=1, used_memory_mb=8770.0, temperature=37, fan_speed=None, fan_speeds=None, power_usage_watts=37.378, power_limit_watts=250.0, gpu_utilization=0, memory_utilization=0, performance_state=0, clock_speed_graphics=765, clock_speed_sm=765, clock_speed_memory=1215).
+[2025-08-18 19:56:30,010][oumi][rank0][pid:15376][MainThread][INFO]][train.py:508] Training init time: 25.460s
+[2025-08-18 19:56:30,010][oumi][rank0][pid:15376][MainThread][INFO]][train.py:509] Starting training... (TrainerType.TRL_SFT, transformers: 4.51.3)

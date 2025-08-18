@@ -1,0 +1,8 @@
+{
+    "exp_id": "working-baseline-v1",
+    "config_path": "experiments/configs/llava_v1_6_mistral_7b.yaml",
+    "git_sha": "c9dee3c8ddca44a29e49ed0c328d418241cea910",
+    "git_tag": "exp/c9dee3c-working-baseline-v1",
+    "start_time": "2025-08-18T23:06:41+00:00",
+    "max_minutes": 120
+}

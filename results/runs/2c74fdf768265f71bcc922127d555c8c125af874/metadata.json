@@ -1,0 +1,8 @@
+{
+    "exp_id": "first-successful-baseline",
+    "config_path": "experiments/configs/llava_onevision_qwen2_0.5b.yaml",
+    "git_sha": "2c74fdf768265f71bcc922127d555c8c125af874",
+    "git_tag": "exp/2c74fdf-first-successful-baseline",
+    "start_time": "2025-08-18T23:02:31+00:00",
+    "max_minutes": 120
+}

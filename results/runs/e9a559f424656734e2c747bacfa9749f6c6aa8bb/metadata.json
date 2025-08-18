@@ -1,0 +1,8 @@
+{
+    "exp_id": "first-working-training",
+    "config_path": "experiments/configs/phi3_mini.yaml",
+    "git_sha": "e9a559f424656734e2c747bacfa9749f6c6aa8bb",
+    "git_tag": "exp/e9a559f-first-working-training",
+    "start_time": "2025-08-18T23:07:39+00:00",
+    "max_minutes": 120
+}

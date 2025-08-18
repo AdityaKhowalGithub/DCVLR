@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DCVLR Experiment Metrics Schema",
+  "description": "Schema for tracking DCVLR training experiments and evaluation results",
+  "type": "object",
+  "required": [
+    "commit", "timestamp_utc", "exp_id", "config_path", "config_sha256",
+    "model_name", "trainer_type", "env", "cost"
+  ],
+  "properties": {
+    "commit": {
+      "type": "string",
+      "description": "Full git commit SHA (40 characters)"
+    },
+    "tag": {
+      "type": "string",
+      "description": "Git tag for this experiment (e.g., exp/abc123-baseline)"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when experiment started"
+    },
+    "exp_id": {
+      "type": "string",
+      "description": "Experiment identifier/slug (e.g., baseline-openr1-qlora)"
+    },
+    "config_path": {
+      "type": "string",
+      "description": "Path to training configuration file"
+    },
+    "config_sha256": {
+      "type": "string",
+      "description": "SHA256 hash of training config for integrity verification"
+    },
+    "model_name": {
+      "type": "string",
+      "description": "HuggingFace model identifier"
+    },
+    "trainer_type": {
+      "type": "string",
+      "description": "Training framework/type (e.g., TRL_SFT, HF_Trainer)"
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed used for training"
+    },
+    "epochs": {
+      "type": "number",
+      "description": "Number of training epochs"
+    },
+    "batch_size": {
+      "type": "integer",
+      "description": "Per-device batch size"
+    },
+    "grad_accum": {
+      "type": "integer",
+      "description": "Gradient accumulation steps"
+    },
+    "precision": {
+      "type": "string",
+      "description": "Training precision (e.g., bf16, fp16, fp32)"
+    },
+    "peft": {
+      "type": "object",
+      "description": "PEFT/LoRA configuration",
+      "properties": {
+        "qlora": {"type": "boolean"},
+        "bits": {"type": "integer"},
+        "r": {"type": "integer"},
+        "alpha": {"type": "integer"},
+        "dropout": {"type": "number"}
+      }
+    },
+    "dataset": {
+      "type": "array",
+      "description": "Dataset configuration",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "split": {"type": "string"},
+          "size": {"type": "integer"}
+        }
+      }
+    },
+    "env": {
+      "type": "object",
+      "description": "Environment information",
+      "required": ["gpu_name", "gpu_mem_gb", "cuda"],
+      "properties": {
+        "gpu_name": {"type": "string"},
+        "gpu_mem_gb": {"type": "number"},
+        "cuda": {"type": "string"},
+        "oumi": {"type": "string"},
+        "transformers": {"type": "string"},
+        "torch": {"type": "string"}
+      }
+    },
+    "train": {
+      "type": "object",
+      "description": "Training results",
+      "properties": {
+        "steps": {"type": "integer"},
+        "final_loss": {"type": "number"},
+        "tokens_seen": {"type": "integer"},
+        "wall_time_min": {"type": "number"},
+        "status": {"type": "string", "enum": ["completed", "stopped", "failed"]}
+      }
+    },
+    "eval": {
+      "type": "object",
+      "description": "Evaluation results",
+      "properties": {
+        "vmc_dev_acc": {"type": "number"},
+        "eval_dataset": {"type": "string"},
+        "eval_samples": {"type": "integer"},
+        "notes": {"type": "string"}
+      }
+    },
+    "cost": {
+      "type": "object",
+      "description": "Cost analysis",
+      "required": ["gpu_hours", "usd_estimate", "usd_per_hour"],
+      "properties": {
+        "gpu_hours": {"type": "number"},
+        "usd_estimate": {"type": "number"},
+        "usd_per_hour": {"type": "number"}
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes or observations"
+    }
+  }
+}

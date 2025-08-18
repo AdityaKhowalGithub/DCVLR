@@ -1,0 +1,8 @@
+{
+    "exp_id": "llava15-minimal-success",
+    "config_path": "experiments/configs/llava15_7b_minimal.yaml",
+    "git_sha": "584c7afbc37c14caa1e55b1e621767d7b5aba8f7",
+    "git_tag": "exp/584c7af-llava15-minimal-success",
+    "start_time": "2025-08-18T23:01:12+00:00",
+    "max_minutes": 120
+}

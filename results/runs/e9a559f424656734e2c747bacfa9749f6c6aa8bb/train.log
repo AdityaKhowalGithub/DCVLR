@@ -1,0 +1,263 @@
+
+   ____  _    _ __  __ _____
+  / __ \| |  | |  \/  |_   _|
+ | |  | | |  | | \  / | | |
+ | |  | | |  | | |\/| | | |
+ | |__| | |__| | |  | |_| |_
+  \____/ \____/|_|  |_|_____|
+
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+2025-08-18 23:07:45.284112: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1755558465.305639   57576 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1755558465.312207   57576 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1755558465.329247   57576 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1755558465.329271   57576 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1755558465.329274   57576 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1755558465.329276   57576 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+[2025-08-18 23:07:48,761][oumi][rank0][pid:57576][MainThread][INFO]][distributed.py:578] Setting random seed to 42 on rank 0.
+[2025-08-18 23:07:50,649][oumi][rank0][pid:57576][MainThread][INFO]][train.py:116] Creating training.output_dir: experiments/checkpoints/phi3_mini...
+[2025-08-18 23:07:50,649][oumi][rank0][pid:57576][MainThread][INFO]][train.py:118] Created training.output_dir absolute path: /home/ubuntu/experiments/checkpoints/phi3_mini
+[2025-08-18 23:07:50,649][oumi][rank0][pid:57576][MainThread][INFO]][train.py:116] Creating training.telemetry_dir: experiments/checkpoints/phi3_mini/telemetry...
+[2025-08-18 23:07:50,649][oumi][rank0][pid:57576][MainThread][INFO]][train.py:118] Created training.telemetry_dir absolute path: /home/ubuntu/experiments/checkpoints/phi3_mini/telemetry
+[2025-08-18 23:07:50,649][oumi][rank0][pid:57576][MainThread][INFO]][torch_utils.py:81] Torch version: 2.6.0+cu124. NumPy version: 1.26.4
+[2025-08-18 23:07:50,650][oumi][rank0][pid:57576][MainThread][INFO]][torch_utils.py:89] CUDA version: 12.4 
+[2025-08-18 23:07:50,650][oumi][rank0][pid:57576][MainThread][INFO]][torch_utils.py:92] CuDNN version: 90.8.0
+[2025-08-18 23:07:50,651][oumi][rank0][pid:57576][MainThread][INFO]][torch_utils.py:125] CPU cores: 30 CUDA devices: 1
+device(0)='NVIDIA A100-PCIE-40GB' Capability: (8, 0) Memory: [Total: 39.49GiB Free: 39.08GiB Allocated: 0.0GiB Cached: 0.0GiB]
+[2025-08-18 23:07:50,653][oumi][rank0][pid:57576][MainThread][INFO]][train.py:153] Oumi version: 0.3.0
+[2025-08-18 23:07:50,657][oumi][rank0][pid:57576][MainThread][INFO]][train.py:281] TrainingConfig:
+TrainingConfig(data=DataParams(train=DatasetSplitParams(datasets=[DatasetParams(dataset_name='hf',
+                                                                                dataset_path=None,
+                                                                                subset=None,
+                                                                                split='train',
+                                                                                dataset_kwargs={'hf_dataset_path': 'lmms-lab/multimodal-open-r1-8k-verified',
+                                                                                                'max_samples': 100,
+                                                                                                'text_column': 'solution'},
+                                                                                sample_count=None,
+                                                                                mixture_proportion=None,
+                                                                                shuffle=True,
+                                                                                seed=42,
+                                                                                shuffle_buffer_size=1000,
+                                                                                trust_remote_code=True,
+                                                                                transform_num_workers=1)],
+                                                        collator_name='standard_sft',
+                                                        collator_kwargs={},
+                                                        pack=False,
+                                                        stream=False,
+                                                        target_col=None,
+                                                        mixture_strategy='first_exhausted',
+                                                        seed=None,
+                                                        use_async_dataset=False,
+                                                        use_torchdata=False),
+                               test=DatasetSplitParams(datasets=[],
+                                                       collator_name=None,
+                                                       collator_kwargs={},
+                                                       pack=False,
+                                                       stream=False,
+                                                       target_col=None,
+                                                       mixture_strategy='first_exhausted',
+                                                       seed=None,
+                                                       use_async_dataset=False,
+                                                       use_torchdata=None),
+                               validation=DatasetSplitParams(datasets=[],
+                                                             collator_name=None,
+                                                             collator_kwargs={},
+                                                             pack=False,
+                                                             stream=False,
+                                                             target_col=None,
+                                                             mixture_strategy='first_exhausted',
+                                                             seed=None,
+                                                             use_async_dataset=False,
+                                                             use_torchdata=None)),
+               model=ModelParams(model_name='microsoft/Phi-3-mini-4k-instruct',
+                                 adapter_model=None,
+                                 tokenizer_name=None,
+                                 tokenizer_pad_token=None,
+                                 tokenizer_kwargs={},
+                                 processor_kwargs={},
+                                 model_max_length=1024,
+                                 load_pretrained_weights=True,
+                                 trust_remote_code=True,
+                                 torch_dtype_str='bfloat16',
+                                 compile=False,
+                                 chat_template=None,
+                                 attn_implementation='sdpa',
+                                 device_map='auto',
+                                 model_kwargs={},
+                                 enable_liger_kernel=False,
+                                 shard_for_eval=False,
+                                 freeze_layers=[],
+                                 model_revision=None),
+               training=TrainingParams(use_peft=False,
+                                       trainer_type=<TrainerType.TRL_SFT: 'trl_sft'>,
+                                       enable_gradient_checkpointing=True,
+                                       gradient_checkpointing_kwargs={},
+                                       output_dir='experiments/checkpoints/phi3_mini',
+                                       per_device_train_batch_size=4,
+                                       per_device_eval_batch_size=8,
+                                       gradient_accumulation_steps=1,
+                                       max_steps=10,
+                                       num_train_epochs=1,
+                                       save_epoch=False,
+                                       save_steps=0,
+                                       save_final_model=True,
+                                       seed=42,
+                                       data_seed=42,
+                                       use_deterministic=False,
+                                       full_determinism=False,
+                                       run_name=None,
+                                       metrics_function=None,
+                                       reward_functions=None,
+                                       grpo=GrpoParams(model_init_kwargs={},
+                                                       max_prompt_length=None,
+                                                       max_completion_length=None,
+                                                       num_generations=None,
+                                                       temperature=0.9,
+                                                       remove_unused_columns=False,
+                                                       repetition_penalty=1.0,
+                                                       use_vllm=False,
+                                                       vllm_mode=None,
+                                                       vllm_gpu_memory_utilization=0.9,
+                                                       epsilon=0.2,
+                                                       log_completions=False),
+                                       log_level='info',
+                                       dep_log_level='warning',
+                                       enable_wandb=False,
+                                       enable_mlflow=False,
+                                       enable_tensorboard=True,
+                                       logging_strategy='steps',
+                                       logging_dir=None,
+                                       logging_steps=5,
+                                       logging_first_step=False,
+                                       eval_strategy='no',
+                                       eval_steps=500,
+                                       learning_rate=5e-05,
+                                       lr_scheduler_type='linear',
+                                       lr_scheduler_kwargs={},
+                                       warmup_ratio=None,
+                                       warmup_steps=None,
+                                       optimizer='adamw_torch',
+                                       weight_decay=0.0,
+                                       adam_beta1=0.9,
+                                       adam_beta2=0.999,
+                                       adam_epsilon=1e-08,
+                                       sgd_momentum=0.0,
+                                       mixed_precision_dtype=<MixedPrecisionDtype.NONE: 'none'>,
+                                       compile=False,
+                                       include_performance_metrics=True,
+                                       include_alternative_mfu_metrics=False,
+                                       log_model_summary=False,
+                                       resume_from_checkpoint=None,
+                                       try_resume_from_last_checkpoint=False,
+                                       dataloader_num_workers=0,
+                                       dataloader_persistent_workers=False,
+                                       dataloader_prefetch_factor=None,
+                                       dataloader_main_process_only=None,
+                                       ddp_find_unused_parameters=None,
+                                       max_grad_norm=1.0,
+                                       trainer_kwargs={'max_seq_length': 1024},
+                                       verl_config_overrides={},
+                                       profiler=ProfilerParams(save_dir=None,
+                                                               enable_cpu_profiling=False,
+                                                               enable_cuda_profiling=False,
+                                                               record_shapes=False,
+                                                               profile_memory=False,
+                                                               with_stack=False,
+                                                               with_flops=False,
+                                                               with_modules=False,
+                                                               row_limit=50,
+                                                               schedule=ProfilerScheduleParams(enable_schedule=False,
+                                                                                               wait=0,
+                                                                                               warmup=1,
+                                                                                               active=3,
+                                                                                               repeat=1,
+                                                                                               skip_first=1)),
+                                       telemetry=TelemetryParams(telemetry_dir='telemetry',
+                                                                 collect_telemetry_for_all_ranks=False,
+                                                                 track_gpu_temperature=False),
+                                       empty_device_cache_steps=None,
+                                       nccl_default_timeout_minutes=None,
+                                       label_ignore_index=None),
+               peft=PeftParams(lora_r=8,
+                               lora_alpha=16,
+                               lora_dropout=0.05,
+                               lora_target_modules=None,
+                               lora_modules_to_save=None,
+                               lora_bias='none',
+                               lora_init_weights=<LoraWeightInitialization.DEFAULT: 'default'>,
+                               lora_task_type=<TaskType.CAUSAL_LM: 'CAUSAL_LM'>,
+                               q_lora=True,
+                               q_lora_bits=4,
+                               bnb_4bit_quant_type='nf4',
+                               llm_int8_skip_modules=None,
+                               use_bnb_nested_quant=False,
+                               bnb_4bit_quant_storage='uint8',
+                               bnb_4bit_compute_dtype='bfloat16',
+                               peft_save_mode=<PeftSaveMode.ADAPTER_ONLY: 'adapter_only'>),
+               fsdp=FSDPParams(enable_fsdp=False,
+                               sharding_strategy=<ShardingStrategy.FULL_SHARD: 'FULL_SHARD'>,
+                               cpu_offload=False,
+                               mixed_precision=None,
+                               backward_prefetch=<BackwardPrefetch.BACKWARD_PRE: 'BACKWARD_PRE'>,
+                               forward_prefetch=False,
+                               use_orig_params=None,
+                               state_dict_type=<StateDictType.FULL_STATE_DICT: 'FULL_STATE_DICT'>,
+                               auto_wrap_policy=<AutoWrapPolicy.NO_WRAP: 'NO_WRAP'>,
+                               min_num_params=100000,
+                               transformer_layer_cls=None,
+                               sync_module_states=True))
+A new version of the following files was downloaded from https://huggingface.co/microsoft/Phi-3-mini-4k-instruct:
+- configuration_phi3.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[2025-08-18 23:07:52,479][oumi][rank0][pid:57576][MainThread][INFO]][models.py:506] Using the model's built-in chat template for model 'microsoft/Phi-3-mini-4k-instruct'.
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/bin/oumi", line 8, in <module>
+    sys.exit(run())
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/oumi/cli/main.py", line 142, in run
+    return app()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/typer/main.py", line 341, in __call__
+    raise e
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/typer/main.py", line 324, in __call__
+    return get_command(self)(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/click/core.py", line 1161, in __call__
+    return self.main(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/typer/core.py", line 757, in main
+    return _main(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/typer/core.py", line 195, in _main
+    rv = self.invoke(ctx)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/click/core.py", line 1443, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/click/core.py", line 788, in invoke
+    return __callback(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/typer/main.py", line 699, in wrapper
+    return callback(**use_params)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/oumi/cli/train.py", line 75, in train
+    oumi_train(parsed_config)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/oumi/__init__.py", line 246, in train
+    return oumi.train.train(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/oumi/train.py", line 315, in train
+    train_dataset = build_dataset_mixture(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/oumi/builders/data.py", line 80, in build_dataset_mixture
+    datasets = [
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/oumi/builders/data.py", line 82, in <listcomp>
+    _load_dataset(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/oumi/builders/data.py", line 300, in _load_dataset
+    return datasets.load_dataset(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/datasets/load.py", line 2129, in load_dataset
+    builder_instance = load_dataset_builder(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/datasets/load.py", line 1849, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/datasets/load.py", line 1719, in dataset_module_factory
+    raise e1 from None
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/datasets/load.py", line 1645, in dataset_module_factory
+    raise DatasetNotFoundError(f"Dataset '{path}' doesn't exist on the Hub or cannot be accessed.") from e
+datasets.exceptions.DatasetNotFoundError: Dataset 'hf' doesn't exist on the Hub or cannot be accessed.

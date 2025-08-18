@@ -1,0 +1,8 @@
+{
+    "exp_id": "llava15-baseline-fixed",
+    "config_path": "experiments/configs/llava15_7b_openr1_qlora.yaml",
+    "git_sha": "2703bf138e5cdf67b8b5007ce269afb21caec9bb",
+    "git_tag": "exp/2703bf1-llava15-baseline-fixed",
+    "start_time": "2025-08-18T22:45:43+00:00",
+    "max_minutes": 120
+}

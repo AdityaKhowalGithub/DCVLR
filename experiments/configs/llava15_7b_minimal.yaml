@@ -1,0 +1,54 @@
+model:
+  model_name: "llava-hf/llava-1.5-7b-hf"
+  trust_remote_code: true
+  torch_dtype_str: "bfloat16"
+  model_max_length: 512  # Reduced from 1024 for memory
+  attn_implementation: "sdpa"
+  chat_template: "llava"
+
+data:
+  train:
+    collator_name: "vision_language_sft"
+    use_torchdata: false
+    datasets:
+      - dataset_name: "hf_vision"
+        split: "train"
+        shuffle: true
+        seed: 42
+        trust_remote_code: true
+        transform_num_workers: 1
+        dataset_kwargs:
+          hf_dataset_path: "lmms-lab/multimodal-open-r1-8k-verified"
+          image_column: "image"
+          question_column: "problem"
+          answer_column: "solution"
+          return_tensors: true
+          processor_name: "llava-hf/llava-1.5-7b-hf"
+          max_samples: 100  # Reduced from 500 for quick test
+
+training:
+  output_dir: "experiments/checkpoints/llava15_7b_minimal"
+  trainer_type: "TRL_SFT"
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 1  # Minimal accumulation
+  learning_rate: 5.0e-5
+  num_train_epochs: 1
+  logging_steps: 5  # Frequent logging for short run
+  save_steps: 0
+  include_performance_metrics: true
+  mixed_precision_dtype: "NONE"
+  log_model_summary: false
+  max_steps: 20  # Very short test run
+  enable_gradient_checkpointing: true
+  dataloader_num_workers: 0  # Reduce memory overhead
+
+peft:
+  # Minimal QLoRA configuration
+  q_lora: true
+  q_lora_bits: 4
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_compute_dtype: "bfloat16"
+  lora_r: 2  # Minimal LoRA rank
+  lora_alpha: 4  # Proportionally reduced
+  lora_dropout: 0.05
+  lora_task_type: "CAUSAL_LM"

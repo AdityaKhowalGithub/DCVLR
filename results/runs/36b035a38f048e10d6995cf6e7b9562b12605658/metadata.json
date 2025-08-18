@@ -1,0 +1,8 @@
+{
+    "exp_id": "FIRST-SUCCESSFUL-TRAINING",
+    "config_path": "experiments/configs/simple_text_training.yaml",
+    "git_sha": "36b035a38f048e10d6995cf6e7b9562b12605658",
+    "git_tag": "exp/36b035a-FIRST-SUCCESSFUL-TRAINING",
+    "start_time": "2025-08-18T23:09:43+00:00",
+    "max_minutes": 120
+}

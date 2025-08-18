@@ -1,0 +1,8 @@
+{
+    "exp_id": "proof-of-concept-working",
+    "config_path": "experiments/configs/llava15_7b_no_qlora.yaml",
+    "git_sha": "c6bf44b5087a1e722b0b39e514c68c720a0fd511",
+    "git_tag": "exp/c6bf44b-proof-of-concept-working",
+    "start_time": "2025-08-18T23:03:40+00:00",
+    "max_minutes": 120
+}

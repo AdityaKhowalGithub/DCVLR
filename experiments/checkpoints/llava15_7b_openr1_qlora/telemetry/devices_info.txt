@@ -1,0 +1,2 @@
+CPU cores: 30 CUDA devices: 1
+device(0)='NVIDIA A100-PCIE-40GB' Capability: (8, 0) Memory: [Total: 39.49GiB Free: 39.08GiB Allocated: 0.0GiB Cached: 0.0GiB]

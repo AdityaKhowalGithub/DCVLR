@@ -1,0 +1,178 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+# DCVLR Cursor Rules
+
+## Project Context
+This is a DCVLR (Data Curation for Vision-Language Reasoning) competition repository for NeurIPS 2025.
+
+## Key Frameworks & Tools
+- **Oumi**: Training framework for vision-language models with YAML configs
+- **VLMEvalKit**: Evaluation framework for vision-language models
+- **QLoRA**: Parameter-efficient fine-tuning with 4-bit quantization
+- **Datasets**: multimodal-open-r1-8k-verified, LLaVA-CoT-100k
+- **Metrics System**: Comprehensive experiment tracking with git integration
+- **Git Integration**: Automatic tagging, notes, and reproducibility tracking
+
+## Repository Structure
+- `experiments/configs/`: Training YAML configurations
+- `experiments/logs/`: Training and evaluation logs
+- `experiments/checkpoints/`: Model adapters (PEFT only)
+- `experiments/scripts/`: Data curation pipeline scripts
+- `experiments/data/`: Processed/curated datasets
+- `results/`: **METRICS SYSTEM** - Experiment tracking and analysis
+- `results/runs/<git_sha>/`: Individual experiment results with full logs
+- `results/metrics.jsonl`: Master metrics log (newline-delimited JSON)
+- `results/schema.json`: JSON schema for metrics format
+- `scripts/`: Utility scripts for metrics collection and parsing
+- `DCVLR/configs/`: Baseline configurations
+- `DCVLR/starterKit/`: Official starter kit
+
+## Configuration Guidelines
+- Use bf16/fp16 mixed precision
+- QLoRA with r=16, 4-bit quantization
+- batch_size=1 with gradient accumulation
+- Prefer PEFT adapters over full model merges
+- Target <$150 budget for single-GPU training
+
+## Lessons Learned & Best Practices
+- **Vision Model Issues**: Qwen2.5-VL has shape handling issues with some image samples
+- **Dependency Management**: Install tf-keras for transformers compatibility
+- **Dataset Filtering**: Pre-filter datasets to remove problematic image dimensions
+- **Alternative Models**: Consider LLaVA-1.5 for more stable training
+- **Data Curation**: Focus on image-dependent samples with substantial reasoning chains
+- **Budget Tracking**: Monitor GPU time closely - failed runs still consume budget
+
+## Key Config Fields
+- `model.model_name`: HuggingFace model path
+- `data.train.datasets[].dataset_name`: "hf_vision" for HF datasets
+- `peft.q_lora`: true for QLoRA
+- `training.per_device_train_batch_size`: 1 for VL models
+- `training.gradient_accumulation_steps`: 4-16 for effective batch size
+
+## Competition Rules
+- BYOD (Bring Your Own Data)
+- No manual annotation allowed
+- Max 10K examples per dataset
+- Parquet submission format: image/prompt/response
+- Technical report ≤4 pages
+
+## Metrics System Usage
+
+**CRITICAL: Always use the metrics system for experiments!**
+
+### Run Complete Experiment with Metrics
+```bash
+# Basic experiment with auto-tracking
+./scripts/run_and_log.sh experiments/configs/qwen25vl3b_openr1_qlora.yaml baseline-openr1-qlora
+
+# With custom timeout (default: 120 minutes)
+./scripts/run_and_log.sh experiments/configs/ablation_mixed.yaml mixed-reasoning-3k 90
+
+# Set GPU cost rate before running
+export GPU_USD_PER_HOUR=2.50  # Lambda Labs A100-40GB rate
+./scripts/run_and_log.sh config.yaml experiment-name
+```
+
+### View Experiment Results
+```bash
+# View all experiments with metrics
+git log --show-notes --oneline -10
+
+# Analyze metrics in JSON format
+cat results/metrics.jsonl | jq .
+
+# View specific experiment results
+cat results/runs/<git_sha>/metrics.json | jq .
+
+# Budget tracking - total spend
+cat results/metrics.jsonl | jq -s 'map(.cost.usd_estimate) | add'
+
+# Best performing experiments
+cat results/metrics.jsonl | jq -s 'sort_by(.eval.vmc_dev_acc) | reverse | .[0:5]'
+```
+
+### Manual Training (Legacy - Not Recommended)
+```bash
+# Only use if metrics system unavailable
+oumi train -c experiments/configs/your_config.yaml
+
+# Manual evaluation
+python -m vlmevalkit.run --data VMCBench_DEV --model path/to/model
+```
+
+### Utility Scripts
+```bash
+# Calculate config hash for integrity
+python scripts/hash_file.py config.yaml
+
+# Estimate training cost
+python scripts/estimate_cost.py 65.5 2.50  # minutes, $/hour
+
+# Parse training logs manually
+python scripts/parse_oumi_log.py results/runs/<sha>/train.log
+
+# Parse evaluation logs manually  
+python scripts/parse_vmceval_log.py results/runs/<sha>/eval.log
+
+# Check GPU usage
+nvidia-smi
+
+# Install required dependencies
+pip install tf-keras  # Fix transformers compatibility
+pip install "numpy<2.0" --upgrade  # Fix NumPy conflicts
+sudo apt-get install -y bc jq  # Required for metrics scripts
+```
+
+## Metrics System Details
+
+### Automatic Experiment Tracking
+- **Git Integration**: Every experiment gets tagged as `exp/<shortsha>-<slug>`
+- **Reproducibility**: Full config, code, and environment capture
+- **Cost Tracking**: GPU hours and USD estimates with budget monitoring
+- **Performance Metrics**: Training loss, evaluation accuracy, tokens processed
+- **Environment Capture**: GPU specs, CUDA version, framework versions
+
+### JSON Schema (results/schema.json)
+Each experiment captures:
+- **Identity**: commit, tag, timestamp, experiment ID
+- **Configuration**: model, dataset, hyperparameters (with SHA256 hash)
+- **Training**: steps, loss, tokens, wall time, completion status
+- **Evaluation**: accuracy, dataset info, sample counts
+- **Environment**: GPU name, memory, CUDA, framework versions
+- **Cost**: GPU hours, USD estimate, hourly rate
+
+### Budget Protection
+- **Timeout Protection**: Default 120 minutes, configurable per experiment
+- **Cost Estimation**: Real-time USD tracking based on GPU hourly rates
+- **Partial Results**: Captures metrics even for failed/stopped runs
+- **Budget Analysis**: Commands to track total spend and per-experiment costs
+
+### Git Workflow Integration
+```bash
+# Every experiment automatically:
+# 1. Commits any uncommitted changes
+# 2. Creates git tag: exp/<shortsha>-<experiment-name>
+# 3. Runs training with timeout protection
+# 4. Captures comprehensive metrics
+# 5. Adds git note with key results
+# 6. Stages all results for commit
+
+# View experiment history
+git log --show-notes --oneline
+git tag -l "exp/*"  # All experiment tags
+```
+
+### Data Curation Pipeline
+- **LLaVA-CoT-100k Transformation**: Converts conversations to reasoning format
+- **Quality Filters**: Image-dependence detection, reasoning length requirements
+- **Deduplication**: pHash for images, MinHash for text
+- **Balanced Sampling**: Across reasoning types (spatial, temporal, visual-math)
+- **Format Standardization**: Consistent image/prompt/response structure
+
+## Important Links
+- Competition: https://dcvlr-neurips.github.io/
+- Oumi Docs: https://oumi.ai/docs/en/latest/
+- VLMEvalKit: https://vlmevalkit.readthedocs.io/

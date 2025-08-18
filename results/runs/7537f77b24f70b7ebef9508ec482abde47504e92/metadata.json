@@ -1,0 +1,8 @@
+{
+    "exp_id": "first-successful-training",
+    "config_path": "experiments/configs/phi3_mini.yaml",
+    "git_sha": "7537f77b24f70b7ebef9508ec482abde47504e92",
+    "git_tag": "exp/7537f77-first-successful-training",
+    "start_time": "2025-08-18T23:08:20+00:00",
+    "max_minutes": 120
+}

@@ -1,0 +1,38 @@
+model:
+  model_name: "microsoft/Phi-3-mini-4k-instruct"
+  trust_remote_code: true
+  torch_dtype_str: "bfloat16"
+  model_max_length: 512
+
+data:
+  train:
+    collator_name: "standard_sft"
+    datasets:
+      - dataset_name: "hf_dataset"
+        dataset_kwargs:
+          hf_dataset_path: "imdb"
+          text_column: "text"
+          max_samples: 50
+        split: "train"
+
+training:
+  output_dir: "experiments/checkpoints/simple_text_training"
+  trainer_type: "TRL_SFT"
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 1
+  learning_rate: 1e-5
+  num_train_epochs: 1
+  logging_steps: 2
+  save_steps: 0
+  max_steps: 5
+  enable_gradient_checkpointing: true
+
+peft:
+  q_lora: true
+  q_lora_bits: 4
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_compute_dtype: "bfloat16"
+  lora_r: 4
+  lora_alpha: 8
+  lora_dropout: 0.05
+  lora_task_type: "CAUSAL_LM"

@@ -1,0 +1,16 @@
+{
+  "note": "Sample datasets for testing training pipeline",
+  "baseline_samples": 50,
+  "mixed_samples": 100,
+  "no_rationale_samples": 100,
+  "sources": {
+    "openr1": 50,
+    "llava_cot": 50
+  },
+  "reasoning_types": {
+    "spatial": 25,
+    "temporal": 25,
+    "visual_math": 25,
+    "visual_general": 25
+  }
+}

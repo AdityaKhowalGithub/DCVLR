@@ -1,0 +1,1353 @@
+[2025-08-18 22:45:17,888][oumi][rank0][pid:48577][MainThread][INFO]][train.py:281] TrainingConfig:
+TrainingConfig(data=DataParams(train=DatasetSplitParams(datasets=[DatasetParams(dataset_name='hf_vision',
+                                                                                dataset_path=None,
+                                                                                subset=None,
+                                                                                split='train',
+                                                                                dataset_kwargs={'answer_column': 'solution',
+                                                                                                'hf_dataset_path': 'lmms-lab/multimodal-open-r1-8k-verified',
+                                                                                                'image_column': 'image',
+                                                                                                'max_samples': 1000,
+                                                                                                'processor_name': 'llava-hf/llava-1.5-7b-hf',
+                                                                                                'question_column': 'problem',
+                                                                                                'return_conversations': True,
+                                                                                                'return_tensors': True},
+                                                                                sample_count=None,
+                                                                                mixture_proportion=None,
+                                                                                shuffle=True,
+                                                                                seed=42,
+                                                                                shuffle_buffer_size=1000,
+                                                                                trust_remote_code=True,
+                                                                                transform_num_workers=1)],
+                                                        collator_name='vision_language_sft',
+                                                        collator_kwargs={},
+                                                        pack=False,
+                                                        stream=False,
+                                                        target_col=None,
+                                                        mixture_strategy='first_exhausted',
+                                                        seed=None,
+                                                        use_async_dataset=False,
+                                                        use_torchdata=False),
+                               test=DatasetSplitParams(datasets=[],
+                                                       collator_name=None,
+                                                       collator_kwargs={},
+                                                       pack=False,
+                                                       stream=False,
+                                                       target_col=None,
+                                                       mixture_strategy='first_exhausted',
+                                                       seed=None,
+                                                       use_async_dataset=False,
+                                                       use_torchdata=None),
+                               validation=DatasetSplitParams(datasets=[],
+                                                             collator_name=None,
+                                                             collator_kwargs={},
+                                                             pack=False,
+                                                             stream=False,
+                                                             target_col=None,
+                                                             mixture_strategy='first_exhausted',
+                                                             seed=None,
+                                                             use_async_dataset=False,
+                                                             use_torchdata=None)),
+               model=ModelParams(model_name='llava-hf/llava-1.5-7b-hf',
+                                 adapter_model=None,
+                                 tokenizer_name=None,
+                                 tokenizer_pad_token=None,
+                                 tokenizer_kwargs={},
+                                 processor_kwargs={},
+                                 model_max_length=2048,
+                                 load_pretrained_weights=True,
+                                 trust_remote_code=True,
+                                 torch_dtype_str='bfloat16',
+                                 compile=False,
+                                 chat_template='llava-chat',
+                                 attn_implementation='sdpa',
+                                 device_map='auto',
+                                 model_kwargs={},
+                                 enable_liger_kernel=False,
+                                 shard_for_eval=False,
+                                 freeze_layers=[],
+                                 model_revision=None),
+               training=TrainingParams(use_peft=False,
+                                       trainer_type=<TrainerType.TRL_SFT: 'trl_sft'>,
+                                       enable_gradient_checkpointing=False,
+                                       gradient_checkpointing_kwargs={},
+                                       output_dir='experiments/checkpoints/llava15_7b_openr1_qlora',
+                                       per_device_train_batch_size=1,
+                                       per_device_eval_batch_size=8,
+                                       gradient_accumulation_steps=4,
+                                       max_steps=100,
+                                       num_train_epochs=1,
+                                       save_epoch=False,
+                                       save_steps=0,
+                                       save_final_model=True,
+                                       seed=42,
+                                       data_seed=42,
+                                       use_deterministic=False,
+                                       full_determinism=False,
+                                       run_name=None,
+                                       metrics_function=None,
+                                       reward_functions=None,
+                                       grpo=GrpoParams(model_init_kwargs={},
+                                                       max_prompt_length=None,
+                                                       max_completion_length=None,
+                                                       num_generations=None,
+                                                       temperature=0.9,
+                                                       remove_unused_columns=False,
+                                                       repetition_penalty=1.0,
+                                                       use_vllm=False,
+                                                       vllm_mode=None,
+                                                       vllm_gpu_memory_utilization=0.9,
+                                                       epsilon=0.2,
+                                                       log_completions=False),
+                                       log_level='info',
+                                       dep_log_level='warning',
+                                       enable_wandb=False,
+                                       enable_mlflow=False,
+                                       enable_tensorboard=True,
+                                       logging_strategy='steps',
+                                       logging_dir=None,
+                                       logging_steps=25,
+                                       logging_first_step=False,
+                                       eval_strategy='no',
+                                       eval_steps=500,
+                                       learning_rate=5e-05,
+                                       lr_scheduler_type='linear',
+                                       lr_scheduler_kwargs={},
+                                       warmup_ratio=None,
+                                       warmup_steps=None,
+                                       optimizer='adamw_torch',
+                                       weight_decay=0.0,
+                                       adam_beta1=0.9,
+                                       adam_beta2=0.999,
+                                       adam_epsilon=1e-08,
+                                       sgd_momentum=0.0,
+                                       mixed_precision_dtype=<MixedPrecisionDtype.NONE: 'none'>,
+                                       compile=False,
+                                       include_performance_metrics=True,
+                                       include_alternative_mfu_metrics=False,
+                                       log_model_summary=True,
+                                       resume_from_checkpoint=None,
+                                       try_resume_from_last_checkpoint=False,
+                                       dataloader_num_workers=0,
+                                       dataloader_persistent_workers=False,
+                                       dataloader_prefetch_factor=None,
+                                       dataloader_main_process_only=None,
+                                       ddp_find_unused_parameters=None,
+                                       max_grad_norm=1.0,
+                                       trainer_kwargs={'dataset_kwargs': {'skip_prepare_dataset': True},
+                                                       'max_seq_length': 2048,
+                                                       'remove_unused_columns': False},
+                                       verl_config_overrides={},
+                                       profiler=ProfilerParams(save_dir=None,
+                                                               enable_cpu_profiling=False,
+                                                               enable_cuda_profiling=False,
+                                                               record_shapes=False,
+                                                               profile_memory=False,
+                                                               with_stack=False,
+                                                               with_flops=False,
+                                                               with_modules=False,
+                                                               row_limit=50,
+                                                               schedule=ProfilerScheduleParams(enable_schedule=False,
+                                                                                               wait=0,
+                                                                                               warmup=1,
+                                                                                               active=3,
+                                                                                               repeat=1,
+                                                                                               skip_first=1)),
+                                       telemetry=TelemetryParams(telemetry_dir='telemetry',
+                                                                 collect_telemetry_for_all_ranks=False,
+                                                                 track_gpu_temperature=False),
+                                       empty_device_cache_steps=None,
+                                       nccl_default_timeout_minutes=None,
+                                       label_ignore_index=None),
+               peft=PeftParams(lora_r=8,
+                               lora_alpha=16,
+                               lora_dropout=0.05,
+                               lora_target_modules=None,
+                               lora_modules_to_save=None,
+                               lora_bias='none',
+                               lora_init_weights=<LoraWeightInitialization.DEFAULT: 'default'>,
+                               lora_task_type=<TaskType.CAUSAL_LM: 'CAUSAL_LM'>,
+                               q_lora=True,
+                               q_lora_bits=4,
+                               bnb_4bit_quant_type='nf4',
+                               llm_int8_skip_modules=None,
+                               use_bnb_nested_quant=False,
+                               bnb_4bit_quant_storage='uint8',
+                               bnb_4bit_compute_dtype='bfloat16',
+                               peft_save_mode=<PeftSaveMode.ADAPTER_ONLY: 'adapter_only'>),
+               fsdp=FSDPParams(enable_fsdp=False,
+                               sharding_strategy=<ShardingStrategy.FULL_SHARD: 'FULL_SHARD'>,
+                               cpu_offload=False,
+                               mixed_precision=None,
+                               backward_prefetch=<BackwardPrefetch.BACKWARD_PRE: 'BACKWARD_PRE'>,
+                               forward_prefetch=False,
+                               use_orig_params=None,
+                               state_dict_type=<StateDictType.FULL_STATE_DICT: 'FULL_STATE_DICT'>,
+                               auto_wrap_policy=<AutoWrapPolicy.NO_WRAP: 'NO_WRAP'>,
+                               min_num_params=100000,
+                               transformer_layer_cls=None,
+                               sync_module_states=True))
+[2025-08-18 22:45:18,245][oumi][rank0][pid:48577][MainThread][INFO]][models.py:479] Using the chat template 'llava-chat' specified in model config for model 'llava-hf/llava-1.5-7b-hf'. 
+[2025-08-18 22:45:54,689][oumi][rank0][pid:49169][MainThread][INFO]][train.py:281] TrainingConfig:
+TrainingConfig(data=DataParams(train=DatasetSplitParams(datasets=[DatasetParams(dataset_name='hf_vision',
+                                                                                dataset_path=None,
+                                                                                subset=None,
+                                                                                split='train',
+                                                                                dataset_kwargs={'answer_column': 'solution',
+                                                                                                'hf_dataset_path': 'lmms-lab/multimodal-open-r1-8k-verified',
+                                                                                                'image_column': 'image',
+                                                                                                'max_samples': 1000,
+                                                                                                'processor_name': 'llava-hf/llava-1.5-7b-hf',
+                                                                                                'question_column': 'problem',
+                                                                                                'return_conversations': True,
+                                                                                                'return_tensors': True},
+                                                                                sample_count=None,
+                                                                                mixture_proportion=None,
+                                                                                shuffle=True,
+                                                                                seed=42,
+                                                                                shuffle_buffer_size=1000,
+                                                                                trust_remote_code=True,
+                                                                                transform_num_workers=1)],
+                                                        collator_name='vision_language_sft',
+                                                        collator_kwargs={},
+                                                        pack=False,
+                                                        stream=False,
+                                                        target_col=None,
+                                                        mixture_strategy='first_exhausted',
+                                                        seed=None,
+                                                        use_async_dataset=False,
+                                                        use_torchdata=False),
+                               test=DatasetSplitParams(datasets=[],
+                                                       collator_name=None,
+                                                       collator_kwargs={},
+                                                       pack=False,
+                                                       stream=False,
+                                                       target_col=None,
+                                                       mixture_strategy='first_exhausted',
+                                                       seed=None,
+                                                       use_async_dataset=False,
+                                                       use_torchdata=None),
+                               validation=DatasetSplitParams(datasets=[],
+                                                             collator_name=None,
+                                                             collator_kwargs={},
+                                                             pack=False,
+                                                             stream=False,
+                                                             target_col=None,
+                                                             mixture_strategy='first_exhausted',
+                                                             seed=None,
+                                                             use_async_dataset=False,
+                                                             use_torchdata=None)),
+               model=ModelParams(model_name='llava-hf/llava-1.5-7b-hf',
+                                 adapter_model=None,
+                                 tokenizer_name=None,
+                                 tokenizer_pad_token=None,
+                                 tokenizer_kwargs={},
+                                 processor_kwargs={},
+                                 model_max_length=2048,
+                                 load_pretrained_weights=True,
+                                 trust_remote_code=True,
+                                 torch_dtype_str='bfloat16',
+                                 compile=False,
+                                 chat_template='llava',
+                                 attn_implementation='sdpa',
+                                 device_map='auto',
+                                 model_kwargs={},
+                                 enable_liger_kernel=False,
+                                 shard_for_eval=False,
+                                 freeze_layers=[],
+                                 model_revision=None),
+               training=TrainingParams(use_peft=False,
+                                       trainer_type=<TrainerType.TRL_SFT: 'trl_sft'>,
+                                       enable_gradient_checkpointing=False,
+                                       gradient_checkpointing_kwargs={},
+                                       output_dir='experiments/checkpoints/llava15_7b_openr1_qlora',
+                                       per_device_train_batch_size=1,
+                                       per_device_eval_batch_size=8,
+                                       gradient_accumulation_steps=4,
+                                       max_steps=100,
+                                       num_train_epochs=1,
+                                       save_epoch=False,
+                                       save_steps=0,
+                                       save_final_model=True,
+                                       seed=42,
+                                       data_seed=42,
+                                       use_deterministic=False,
+                                       full_determinism=False,
+                                       run_name=None,
+                                       metrics_function=None,
+                                       reward_functions=None,
+                                       grpo=GrpoParams(model_init_kwargs={},
+                                                       max_prompt_length=None,
+                                                       max_completion_length=None,
+                                                       num_generations=None,
+                                                       temperature=0.9,
+                                                       remove_unused_columns=False,
+                                                       repetition_penalty=1.0,
+                                                       use_vllm=False,
+                                                       vllm_mode=None,
+                                                       vllm_gpu_memory_utilization=0.9,
+                                                       epsilon=0.2,
+                                                       log_completions=False),
+                                       log_level='info',
+                                       dep_log_level='warning',
+                                       enable_wandb=False,
+                                       enable_mlflow=False,
+                                       enable_tensorboard=True,
+                                       logging_strategy='steps',
+                                       logging_dir=None,
+                                       logging_steps=25,
+                                       logging_first_step=False,
+                                       eval_strategy='no',
+                                       eval_steps=500,
+                                       learning_rate=5e-05,
+                                       lr_scheduler_type='linear',
+                                       lr_scheduler_kwargs={},
+                                       warmup_ratio=None,
+                                       warmup_steps=None,
+                                       optimizer='adamw_torch',
+                                       weight_decay=0.0,
+                                       adam_beta1=0.9,
+                                       adam_beta2=0.999,
+                                       adam_epsilon=1e-08,
+                                       sgd_momentum=0.0,
+                                       mixed_precision_dtype=<MixedPrecisionDtype.NONE: 'none'>,
+                                       compile=False,
+                                       include_performance_metrics=True,
+                                       include_alternative_mfu_metrics=False,
+                                       log_model_summary=True,
+                                       resume_from_checkpoint=None,
+                                       try_resume_from_last_checkpoint=False,
+                                       dataloader_num_workers=0,
+                                       dataloader_persistent_workers=False,
+                                       dataloader_prefetch_factor=None,
+                                       dataloader_main_process_only=None,
+                                       ddp_find_unused_parameters=None,
+                                       max_grad_norm=1.0,
+                                       trainer_kwargs={'dataset_kwargs': {'skip_prepare_dataset': True},
+                                                       'max_seq_length': 2048,
+                                                       'remove_unused_columns': False},
+                                       verl_config_overrides={},
+                                       profiler=ProfilerParams(save_dir=None,
+                                                               enable_cpu_profiling=False,
+                                                               enable_cuda_profiling=False,
+                                                               record_shapes=False,
+                                                               profile_memory=False,
+                                                               with_stack=False,
+                                                               with_flops=False,
+                                                               with_modules=False,
+                                                               row_limit=50,
+                                                               schedule=ProfilerScheduleParams(enable_schedule=False,
+                                                                                               wait=0,
+                                                                                               warmup=1,
+                                                                                               active=3,
+                                                                                               repeat=1,
+                                                                                               skip_first=1)),
+                                       telemetry=TelemetryParams(telemetry_dir='telemetry',
+                                                                 collect_telemetry_for_all_ranks=False,
+                                                                 track_gpu_temperature=False),
+                                       empty_device_cache_steps=None,
+                                       nccl_default_timeout_minutes=None,
+                                       label_ignore_index=None),
+               peft=PeftParams(lora_r=8,
+                               lora_alpha=16,
+                               lora_dropout=0.05,
+                               lora_target_modules=None,
+                               lora_modules_to_save=None,
+                               lora_bias='none',
+                               lora_init_weights=<LoraWeightInitialization.DEFAULT: 'default'>,
+                               lora_task_type=<TaskType.CAUSAL_LM: 'CAUSAL_LM'>,
+                               q_lora=True,
+                               q_lora_bits=4,
+                               bnb_4bit_quant_type='nf4',
+                               llm_int8_skip_modules=None,
+                               use_bnb_nested_quant=False,
+                               bnb_4bit_quant_storage='uint8',
+                               bnb_4bit_compute_dtype='bfloat16',
+                               peft_save_mode=<PeftSaveMode.ADAPTER_ONLY: 'adapter_only'>),
+               fsdp=FSDPParams(enable_fsdp=False,
+                               sharding_strategy=<ShardingStrategy.FULL_SHARD: 'FULL_SHARD'>,
+                               cpu_offload=False,
+                               mixed_precision=None,
+                               backward_prefetch=<BackwardPrefetch.BACKWARD_PRE: 'BACKWARD_PRE'>,
+                               forward_prefetch=False,
+                               use_orig_params=None,
+                               state_dict_type=<StateDictType.FULL_STATE_DICT: 'FULL_STATE_DICT'>,
+                               auto_wrap_policy=<AutoWrapPolicy.NO_WRAP: 'NO_WRAP'>,
+                               min_num_params=100000,
+                               transformer_layer_cls=None,
+                               sync_module_states=True))
+[2025-08-18 22:45:55,085][oumi][rank0][pid:49169][MainThread][INFO]][models.py:479] Using the chat template 'llava' specified in model config for model 'llava-hf/llava-1.5-7b-hf'. 
+[2025-08-18 22:45:56,342][oumi][rank0][pid:49169][MainThread][INFO]][base_map_dataset.py:91] Creating map dataset (type: HuggingFaceVisionDataset)... dataset_name: 'lmms-lab/multimodal-open-r1-8k-verified'
+[2025-08-18 22:45:57,615][oumi][rank0][pid:49169][MainThread][INFO]][base_map_dataset.py:487] Dataset Info:
+	Split: train
+	Version: 0.0.0
+	Dataset size: 482718016
+	Download size: 376653144
+	Size: 859371160 bytes
+	Rows: 7689
+	Columns: ['image', 'problem', 'solution', 'original_question', 'original_answer']
+[2025-08-18 22:45:58,431][oumi][rank0][pid:49169][MainThread][INFO]][base_map_dataset.py:426] Loaded DataFrame with shape: (7689, 5). Columns:
+image                object
+problem              object
+solution             object
+original_question    object
+original_answer      object
+dtype: object
+[2025-08-18 22:45:58,442][oumi][rank0][pid:49169][MainThread][INFO]][base_map_dataset.py:312] HuggingFaceVisionDataset: features=dict_keys(['conversation_json'])
+[2025-08-18 22:46:02,377][oumi][rank0][pid:49169][MainThread][INFO]][base_map_dataset.py:376] Finished transforming dataset (HuggingFaceVisionDataset)! Speed: 1953.99 examples/sec. Examples: 7689. Duration: 3.9 sec. Transform workers: 1.
+[2025-08-18 22:46:03,627][oumi][rank0][pid:49169][MainThread][INFO]][models.py:228] Building model using device_map: auto (DeviceRankInfo(world_size=1, rank=0, local_world_size=1, local_rank=0))...
+[2025-08-18 22:46:03,742][oumi][rank0][pid:49169][MainThread][INFO]][models.py:300] Using model class: <class 'transformers.models.auto.modeling_auto.AutoModelForVision2Seq'> to instantiate model.
+[2025-08-18 22:46:07,419][oumi][rank0][pid:49169][MainThread][INFO]][torch_utils.py:289] 
+Model Parameters Summary:
+🔢 Total     parameters: 7,063,427,072
+🔗 Embedding parameters: 131,924,992
+🎯 Trainable parameters: 7,063,427,072
+🔒 Frozen    parameters: 0 (0.00%)
+
+[2025-08-18 22:46:07,423][oumi][rank0][pid:49169][MainThread][INFO]][torch_utils.py:157] Model summary:
+LlavaForConditionalGeneration(
+  (vision_tower): CLIPVisionModel(
+    (vision_model): CLIPVisionTransformer(
+      (embeddings): CLIPVisionEmbeddings(
+        (patch_embedding): Conv2d(3, 1024, kernel_size=(14, 14), stride=(14, 14), bias=False)
+        (position_embedding): Embedding(577, 1024)
+      )
+      (pre_layrnorm): LayerNorm((1024,), eps=1e-05, elementwise_affine=True)
+      (encoder): CLIPEncoder(
+        (layers): ModuleList(
+          (0-23): 24 x CLIPEncoderLayer(
+            (self_attn): CLIPSdpaAttention(
+              (k_proj): Linear(in_features=1024, out_features=1024, bias=True)
+              (v_proj): Linear(in_features=1024, out_features=1024, bias=True)
+              (q_proj): Linear(in_features=1024, out_features=1024, bias=True)
+              (out_proj): Linear(in_features=1024, out_features=1024, bias=True)
+            )
+            (layer_norm1): LayerNorm((1024,), eps=1e-05, elementwise_affine=True)
+            (mlp): CLIPMLP(
+              (activation_fn): QuickGELUActivation()
+              (fc1): Linear(in_features=1024, out_features=4096, bias=True)
+              (fc2): Linear(in_features=4096, out_features=1024, bias=True)
+            )
+            (layer_norm2): LayerNorm((1024,), eps=1e-05, elementwise_affine=True)
+          )
+        )
+      )
+      (post_layernorm): LayerNorm((1024,), eps=1e-05, elementwise_affine=True)
+    )
+  )
+  (multi_modal_projector): LlavaMultiModalProjector(
+    (linear_1): Linear(in_features=1024, out_features=4096, bias=True)
+    (act): GELUActivation()
+    (linear_2): Linear(in_features=4096, out_features=4096, bias=True)
+  )
+  (language_model): LlamaForCausalLM(
+    (model): LlamaModel(
+      (embed_tokens): Embedding(32064, 4096)
+      (layers): ModuleList(
+        (0-31): 32 x LlamaDecoderLayer(
+          (self_attn): LlamaAttention(
+            (q_proj): Linear(in_features=4096, out_features=4096, bias=False)
+            (k_proj): Linear(in_features=4096, out_features=4096, bias=False)
+            (v_proj): Linear(in_features=4096, out_features=4096, bias=False)
+            (o_proj): Linear(in_features=4096, out_features=4096, bias=False)
+          )
+          (mlp): LlamaMLP(
+            (gate_proj): Linear(in_features=4096, out_features=11008, bias=False)
+            (up_proj): Linear(in_features=4096, out_features=11008, bias=False)
+            (down_proj): Linear(in_features=11008, out_features=4096, bias=False)
+            (act_fn): SiLU()
+          )
+          (input_layernorm): LlamaRMSNorm((4096,), eps=1e-05)
+          (post_attention_layernorm): LlamaRMSNorm((4096,), eps=1e-05)
+        )
+      )
+      (norm): LlamaRMSNorm((4096,), eps=1e-05)
+      (rotary_emb): LlamaRotaryEmbedding()
+    )
+    (lm_head): Linear(in_features=4096, out_features=32064, bias=False)
+  )
+)
+
+Modules (725):
+ (<class 'transformers.models.llava.modeling_llava.LlavaForConditionalGeneration'>)
+vision_tower (<class 'transformers.models.clip.modeling_clip.CLIPVisionModel'>)
+vision_tower.vision_model (<class 'transformers.models.clip.modeling_clip.CLIPVisionTransformer'>)
+vision_tower.vision_model.embeddings (<class 'transformers.models.clip.modeling_clip.CLIPVisionEmbeddings'>)
+vision_tower.vision_model.embeddings.patch_embedding (<class 'torch.nn.modules.conv.Conv2d'>)
+vision_tower.vision_model.embeddings.position_embedding (<class 'torch.nn.modules.sparse.Embedding'>)
+vision_tower.vision_model.pre_layrnorm (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder (<class 'transformers.models.clip.modeling_clip.CLIPEncoder'>)
+vision_tower.vision_model.encoder.layers (<class 'torch.nn.modules.container.ModuleList'>)
+vision_tower.vision_model.encoder.layers.0 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.0.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.0.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.0.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.0.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.0.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.0.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.0.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.0.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.0.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.0.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.0.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.1 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.1.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.1.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.1.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.1.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.1.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.1.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.1.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.1.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.1.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.1.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.1.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.2 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.2.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.2.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.2.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.2.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.2.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.2.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.2.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.2.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.2.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.2.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.2.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.3 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.3.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.3.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.3.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.3.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.3.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.3.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.3.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.3.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.3.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.3.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.3.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.4 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.4.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.4.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.4.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.4.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.4.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.4.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.4.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.4.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.4.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.4.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.4.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.5 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.5.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.5.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.5.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.5.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.5.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.5.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.5.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.5.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.5.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.5.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.5.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.6 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.6.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.6.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.6.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.6.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.6.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.6.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.6.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.6.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.6.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.6.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.6.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.7 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.7.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.7.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.7.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.7.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.7.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.7.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.7.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.7.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.7.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.7.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.7.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.8 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.8.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.8.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.8.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.8.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.8.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.8.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.8.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.8.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.8.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.8.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.8.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.9 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.9.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.9.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.9.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.9.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.9.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.9.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.9.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.9.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.9.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.9.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.9.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.10 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.10.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.10.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.10.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.10.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.10.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.10.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.10.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.10.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.10.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.10.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.10.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.11 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.11.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.11.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.11.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.11.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.11.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.11.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.11.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.11.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.11.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.11.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.11.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.12 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.12.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.12.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.12.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.12.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.12.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.12.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.12.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.12.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.12.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.12.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.12.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.13 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.13.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.13.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.13.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.13.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.13.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.13.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.13.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.13.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.13.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.13.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.13.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.14 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.14.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.14.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.14.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.14.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.14.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.14.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.14.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.14.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.14.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.14.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.14.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.15 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.15.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.15.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.15.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.15.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.15.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.15.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.15.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.15.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.15.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.15.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.15.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.16 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.16.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.16.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.16.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.16.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.16.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.16.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.16.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.16.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.16.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.16.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.16.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.17 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.17.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.17.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.17.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.17.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.17.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.17.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.17.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.17.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.17.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.17.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.17.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.18 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.18.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.18.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.18.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.18.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.18.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.18.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.18.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.18.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.18.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.18.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.18.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.19 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.19.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.19.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.19.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.19.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.19.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.19.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.19.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.19.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.19.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.19.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.19.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.20 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.20.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.20.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.20.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.20.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.20.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.20.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.20.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.20.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.20.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.20.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.20.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.21 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.21.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.21.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.21.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.21.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.21.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.21.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.21.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.21.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.21.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.21.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.21.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.22 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.22.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.22.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.22.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.22.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.22.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.22.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.22.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.22.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.22.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.22.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.22.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.23 (<class 'transformers.models.clip.modeling_clip.CLIPEncoderLayer'>)
+vision_tower.vision_model.encoder.layers.23.self_attn (<class 'transformers.models.clip.modeling_clip.CLIPSdpaAttention'>)
+vision_tower.vision_model.encoder.layers.23.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.23.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.23.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.23.self_attn.out_proj (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.23.layer_norm1 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.encoder.layers.23.mlp (<class 'transformers.models.clip.modeling_clip.CLIPMLP'>)
+vision_tower.vision_model.encoder.layers.23.mlp.activation_fn (<class 'transformers.activations.QuickGELUActivation'>)
+vision_tower.vision_model.encoder.layers.23.mlp.fc1 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.23.mlp.fc2 (<class 'torch.nn.modules.linear.Linear'>)
+vision_tower.vision_model.encoder.layers.23.layer_norm2 (<class 'torch.nn.modules.normalization.LayerNorm'>)
+vision_tower.vision_model.post_layernorm (<class 'torch.nn.modules.normalization.LayerNorm'>)
+multi_modal_projector (<class 'transformers.models.llava.modeling_llava.LlavaMultiModalProjector'>)
+multi_modal_projector.linear_1 (<class 'torch.nn.modules.linear.Linear'>)
+multi_modal_projector.act (<class 'transformers.activations.GELUActivation'>)
+multi_modal_projector.linear_2 (<class 'torch.nn.modules.linear.Linear'>)
+language_model (<class 'transformers.models.llama.modeling_llama.LlamaForCausalLM'>)
+language_model.model (<class 'transformers.models.llama.modeling_llama.LlamaModel'>)
+language_model.model.embed_tokens (<class 'torch.nn.modules.sparse.Embedding'>)
+language_model.model.layers (<class 'torch.nn.modules.container.ModuleList'>)
+language_model.model.layers.0 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.0.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.0.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.0.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.0.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.0.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.0.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.0.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.0.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.0.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.0.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.0.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.0.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.1 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.1.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.1.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.1.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.1.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.1.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.1.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.1.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.1.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.1.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.1.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.1.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.1.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.2 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.2.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.2.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.2.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.2.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.2.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.2.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.2.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.2.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.2.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.2.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.2.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.2.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.3 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.3.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.3.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.3.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.3.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.3.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.3.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.3.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.3.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.3.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.3.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.3.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.3.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.4 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.4.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.4.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.4.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.4.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.4.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.4.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.4.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.4.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.4.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.4.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.4.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.4.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.5 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.5.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.5.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.5.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.5.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.5.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.5.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.5.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.5.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.5.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.5.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.5.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.5.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.6 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.6.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.6.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.6.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.6.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.6.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.6.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.6.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.6.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.6.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.6.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.6.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.6.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.7 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.7.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.7.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.7.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.7.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.7.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.7.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.7.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.7.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.7.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.7.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.7.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.7.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.8 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.8.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.8.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.8.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.8.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.8.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.8.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.8.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.8.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.8.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.8.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.8.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.8.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.9 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.9.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.9.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.9.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.9.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.9.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.9.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.9.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.9.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.9.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.9.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.9.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.9.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.10 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.10.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.10.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.10.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.10.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.10.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.10.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.10.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.10.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.10.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.10.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.10.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.10.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.11 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.11.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.11.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.11.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.11.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.11.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.11.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.11.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.11.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.11.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.11.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.11.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.11.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.12 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.12.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.12.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.12.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.12.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.12.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.12.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.12.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.12.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.12.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.12.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.12.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.12.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.13 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.13.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.13.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.13.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.13.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.13.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.13.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.13.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.13.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.13.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.13.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.13.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.13.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.14 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.14.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.14.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.14.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.14.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.14.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.14.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.14.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.14.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.14.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.14.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.14.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.14.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.15 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.15.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.15.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.15.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.15.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.15.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.15.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.15.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.15.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.15.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.15.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.15.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.15.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.16 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.16.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.16.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.16.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.16.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.16.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.16.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.16.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.16.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.16.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.16.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.16.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.16.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.17 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.17.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.17.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.17.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.17.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.17.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.17.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.17.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.17.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.17.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.17.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.17.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.17.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.18 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.18.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.18.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.18.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.18.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.18.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.18.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.18.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.18.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.18.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.18.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.18.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.18.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.19 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.19.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.19.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.19.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.19.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.19.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.19.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.19.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.19.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.19.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.19.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.19.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.19.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.20 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.20.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.20.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.20.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.20.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.20.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.20.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.20.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.20.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.20.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.20.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.20.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.20.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.21 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.21.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.21.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.21.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.21.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.21.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.21.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.21.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.21.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.21.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.21.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.21.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.21.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.22 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.22.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.22.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.22.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.22.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.22.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.22.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.22.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.22.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.22.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.22.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.22.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.22.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.23 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.23.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.23.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.23.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.23.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.23.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.23.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.23.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.23.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.23.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.23.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.23.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.23.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.24 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.24.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.24.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.24.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.24.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.24.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.24.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.24.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.24.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.24.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.24.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.24.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.24.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.25 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.25.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.25.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.25.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.25.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.25.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.25.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.25.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.25.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.25.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.25.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.25.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.25.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.26 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.26.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.26.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.26.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.26.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.26.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.26.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.26.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.26.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.26.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.26.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.26.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.26.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.27 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.27.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.27.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.27.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.27.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.27.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.27.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.27.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.27.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.27.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.27.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.27.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.27.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.28 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.28.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.28.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.28.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.28.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.28.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.28.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.28.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.28.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.28.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.28.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.28.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.28.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.29 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.29.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.29.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.29.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.29.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.29.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.29.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.29.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.29.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.29.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.29.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.29.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.29.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.30 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.30.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.30.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.30.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.30.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.30.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.30.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.30.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.30.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.30.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.30.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.30.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.30.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.31 (<class 'transformers.models.llama.modeling_llama.LlamaDecoderLayer'>)
+language_model.model.layers.31.self_attn (<class 'transformers.models.llama.modeling_llama.LlamaAttention'>)
+language_model.model.layers.31.self_attn.q_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.31.self_attn.k_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.31.self_attn.v_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.31.self_attn.o_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.31.mlp (<class 'transformers.models.llama.modeling_llama.LlamaMLP'>)
+language_model.model.layers.31.mlp.gate_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.31.mlp.up_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.31.mlp.down_proj (<class 'torch.nn.modules.linear.Linear'>)
+language_model.model.layers.31.mlp.act_fn (<class 'torch.nn.modules.activation.SiLU'>)
+language_model.model.layers.31.input_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.layers.31.post_attention_layernorm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.norm (<class 'transformers.models.llama.modeling_llama.LlamaRMSNorm'>)
+language_model.model.rotary_emb (<class 'transformers.models.llama.modeling_llama.LlamaRotaryEmbedding'>)
+language_model.lm_head (<class 'torch.nn.modules.linear.Linear'>)
+
+[2025-08-18 22:46:07,774][oumi][rank0][pid:49169][MainThread][INFO]][torch_profiler_utils.py:164] PROF: Torch Profiler disabled!
+[2025-08-18 22:46:07,775][oumi][rank0][pid:49169][MainThread][WARNING]][callbacks.py:72] MFU logging requires packed datasets. Skipping MFU callbacks.
+[2025-08-18 22:46:07,826][oumi][rank0][pid:49169][MainThread][INFO]][training.py:62] SFTConfig(output_dir='experiments/checkpoints/llava15_7b_openr1_qlora',
+          overwrite_output_dir=False,
+          do_train=False,
+          do_eval=False,
+          do_predict=False,
+          eval_strategy=<IntervalStrategy.NO: 'no'>,
+          prediction_loss_only=False,
+          per_device_train_batch_size=1,
+          per_device_eval_batch_size=8,
+          per_gpu_train_batch_size=None,
+          per_gpu_eval_batch_size=None,
+          gradient_accumulation_steps=4,
+          eval_accumulation_steps=None,
+          eval_delay=0,
+          torch_empty_cache_steps=None,
+          learning_rate=5e-05,
+          weight_decay=0.0,
+          adam_beta1=0.9,
+          adam_beta2=0.999,
+          adam_epsilon=1e-08,
+          max_grad_norm=1.0,
+          num_train_epochs=1,
+          max_steps=100,
+          lr_scheduler_type=<SchedulerType.LINEAR: 'linear'>,
+          lr_scheduler_kwargs={},
+          warmup_ratio=0.0,
+          warmup_steps=0,
+          log_level='warning',
+          log_level_replica='warning',
+          log_on_each_node=True,
+          logging_dir='experiments/checkpoints/llava15_7b_openr1_qlora/runs/Aug18_22-46-07_104-171-203-59',
+          logging_strategy=<IntervalStrategy.STEPS: 'steps'>,
+          logging_first_step=False,
+          logging_steps=25,
+          logging_nan_inf_filter=True,
+          save_strategy=<SaveStrategy.NO: 'no'>,
+          save_steps=0,
+          save_total_limit=None,
+          save_safetensors=True,
+          save_on_each_node=False,
+          save_only_model=False,
+          restore_callback_states_from_checkpoint=False,
+          no_cuda=False,
+          use_cpu=False,
+          use_mps_device=False,
+          seed=42,
+          data_seed=42,
+          jit_mode_eval=False,
+          use_ipex=False,
+          bf16=False,
+          fp16=False,
+          fp16_opt_level='O1',
+          half_precision_backend='auto',
+          bf16_full_eval=False,
+          fp16_full_eval=False,
+          tf32=None,
+          local_rank=0,
+          ddp_backend=None,
+          tpu_num_cores=None,
+          tpu_metrics_debug=False,
+          debug=[],
+          dataloader_drop_last=False,
+          eval_steps=500,
+          dataloader_num_workers=0,
+          dataloader_prefetch_factor=None,
+          past_index=-1,
+          run_name='experiments/checkpoints/llava15_7b_openr1_qlora',
+          disable_tqdm=False,
+          remove_unused_columns=False,
+          label_names=None,
+          load_best_model_at_end=False,
+          metric_for_best_model=None,
+          greater_is_better=None,
+          ignore_data_skip=False,
+          fsdp=[],
+          fsdp_min_num_params=0,
+          fsdp_config={'min_num_params': 0,
+                       'xla': False,
+                       'xla_fsdp_grad_ckpt': False,
+                       'xla_fsdp_v2': False},
+          tp_size=0,
+          fsdp_transformer_layer_cls_to_wrap=None,
+          accelerator_config=AcceleratorConfig(split_batches=False,
+                                               dispatch_batches=None,
+                                               even_batches=True,
+                                               use_seedable_sampler=True,
+                                               non_blocking=False,
+                                               gradient_accumulation_kwargs=None,
+                                               use_configured_state=False),
+          deepspeed=None,
+          label_smoothing_factor=0.0,
+          optim=<OptimizerNames.ADAMW_TORCH: 'adamw_torch'>,
+          optim_args=None,
+          adafactor=False,
+          group_by_length=False,
+          length_column_name='length',
+          report_to=['tensorboard'],
+          ddp_find_unused_parameters=None,
+          ddp_bucket_cap_mb=None,
+          ddp_broadcast_buffers=None,
+          dataloader_pin_memory=True,
+          dataloader_persistent_workers=False,
+          skip_memory_metrics=True,
+          use_legacy_prediction_loop=False,
+          push_to_hub=False,
+          resume_from_checkpoint=None,
+          hub_model_id=None,
+          hub_strategy=<HubStrategy.EVERY_SAVE: 'every_save'>,
+          hub_token=None,
+          hub_private_repo=None,
+          hub_always_push=False,
+          gradient_checkpointing=False,
+          gradient_checkpointing_kwargs={},
+          include_inputs_for_metrics=False,
+          include_for_metrics=[],
+          eval_do_concat_batches=True,
+          fp16_backend='auto',
+          push_to_hub_model_id=None,
+          push_to_hub_organization=None,
+          push_to_hub_token=None,
+          mp_parameters='',
+          auto_find_batch_size=False,
+          full_determinism=False,
+          torchdynamo=None,
+          ray_scope='last',
+          ddp_timeout=1800,
+          torch_compile=False,
+          torch_compile_backend=None,
+          torch_compile_mode=None,
+          include_tokens_per_second=True,
+          include_num_input_tokens_seen=True,
+          neftune_noise_alpha=None,
+          optim_target_modules=None,
+          batch_eval_metrics=False,
+          eval_on_start=False,
+          use_liger_kernel=False,
+          eval_use_gather_object=False,
+          average_tokens_across_devices=False,
+          model_init_kwargs=None,
+          dataset_text_field='text',
+          dataset_kwargs={'skip_prepare_dataset': True},
+          dataset_num_proc=None,
+          eos_token=None,
+          pad_token=None,
+          max_length=2048,
+          packing=False,
+          padding_free=False,
+          pad_to_multiple_of=None,
+          eval_packing=None,
+          completion_only_loss=None,
+          activation_offloading=False,
+          max_seq_length=2048)
+[2025-08-18 22:46:07,861][oumi][rank0][pid:49169][MainThread][INFO]][device_utils.py:343] GPU Metrics Before Training: GPU runtime info: NVidiaGpuRuntimeInfo(device_index=0, device_count=1, used_memory_mb=15018.0, temperature=38, fan_speed=None, fan_speeds=None, power_usage_watts=37.683, power_limit_watts=250.0, gpu_utilization=0, memory_utilization=0, performance_state=0, clock_speed_graphics=765, clock_speed_sm=765, clock_speed_memory=1215).
+[2025-08-18 22:46:07,861][oumi][rank0][pid:49169][MainThread][INFO]][train.py:508] Training init time: 13.183s
+[2025-08-18 22:46:07,861][oumi][rank0][pid:49169][MainThread][INFO]][train.py:509] Starting training... (TrainerType.TRL_SFT, transformers: 4.51.3)
